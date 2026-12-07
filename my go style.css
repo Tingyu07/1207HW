@@ -1,0 +1,3843 @@
+@import url('https://fonts.googleapis.com/css2?family=Huninn&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* ===== 原有基礎背景 ===== */
+    --bg01: #F8F7F2;
+    --bg02: #91ecdd;
+    --bg03: #6399e9;
+
+    /* ===== 原有文字與邊框 ===== */
+    --text01: #405258;
+    --text02: #61716F;
+    --border01: #DCE6E3;
+
+    /* ===== 原有強調色 ===== */
+    --accent-blue: #8FB8C5;
+    --accent-green: #9FBEA5;
+    --accent-teal: #91BBB5;
+
+    /* ===== Base / 基礎 ===== */
+    --bg-main: #F3F8F7;
+    --bg-white: #FFFFFF;
+    --bg-soft: #EAF3F2;
+    --bg-muted: #E4EFEE;
+
+    /* ===== Blue / 藍色系 ===== */
+    --blue-50: #EEF7F8;
+    --blue-100: #E2F0F2;
+    --blue-200: #CFE5E8;
+    --blue-300: #B5D5DA;
+    --blue-500: #6FA8B2;
+    --blue-700: #397783;
+
+    /* ===== Teal / 藍綠色系 ===== */
+    --teal-50: #EEF8F6;
+    --teal-100: #E0F1EE;
+    --teal-200: #C9E5E1;
+    --teal-300: #A9D2CC;
+    --teal-500: #69A99F;
+    --teal-700: #397B73;
+
+    /* ===== Green / 綠色系 ===== */
+    --green-50: #F0F7F2;
+    --green-100: #E4F1E7;
+    --green-200: #D0E6D5;
+    --green-300: #B5D4BC;
+    --green-500: #79A985;
+    --green-700: #4B7655;
+
+    /* ===== Text / 文字 ===== */
+    --text-main: #284B4D;
+    --text-primary: #315A5C;
+    --text-secondary: #527071;
+    --text-muted: #708889;
+
+    /* ===== Border / 邊框 ===== */
+    --border-light: #D8E8E6;
+    --border: #C3DBD8;
+    --border-strong: #A6C7C3;
+
+    /* ===== Accent / 強調色 ===== */
+    --accent: #4F9189;
+    --accent-hover: #397B73;
+    --accent-light: #DDEEEB;
+
+    /* ===== Status / 狀態色 ===== */
+    --success: #4F8561;
+    --success-bg: #E6F1E8;
+    --info: #477F8A;
+    --info-bg: #E3F0F2;
+    --warning: #927C4D;
+    --warning-bg: #F5F0E2;
+    --danger: #9A5D62;
+    --danger-bg: #F5E8E9;
+
+    /* ===== Shadow / 陰影 ===== */
+    --shadow-sm: 0 1px 3px rgba(45, 86, 84, 0.08);
+    --shadow: 0 4px 12px rgba(45, 86, 84, 0.10);
+    --shadow-lg: 0 8px 24px rgba(45, 86, 84, 0.12);
+
+    /* ========================================
+       VetECG Learn / 已定案的 9 組專題色票
+       不覆蓋原有變數，供專題頁面使用
+       ======================================== */
+    --ecg-primary: #205D96;       /* 主要按鈕、重點標題 */
+    --ecg-navigation: #294B6C;    /* 導覽列、頁尾 */
+    --ecg-hero: #E0F0FF;          /* 首頁主視覺背景 */
+    --ecg-accent-blue: #72B7FF;   /* 互動元素、輔助強調 */
+    --ecg-accent-green: #BAE8CA;  /* 成功狀態、輔助資訊 */
+    --ecg-text: #243341;          /* 主要文字 */
+    --ecg-background: #F0F2F5;    /* 頁面背景 */
+    --ecg-surface: #FFFFFF;       /* 卡片、內容區 */
+    --ecg-warm: #FFEBC9;          /* 提示、溫暖點綴 */
+}
+
+body {
+    font-family: "Huninn", sans-serif;
+    background-color: var(--ecg-background);
+    color: var(--ecg-text);
+}
+
+.fw-200 { font-weight: 200; }
+.fw-400 { font-weight: 400; }
+.fw-900 { font-weight: 900; }
+
+.content .box1 {
+    width: 49%;
+    height: 160px;
+    background-color: var(--bg01);
+    background-image: url(img/heart.avif);
+    background-position: center center;
+    background-size: cover;
+    float: left;
+}
+
+/* 背景圖 */
+.bg-img {
+    background-position: center center;
+    background-size: cover;
+}
+
+/* 卷軸／滑入特效 */
+.roller {
+    position: relative;
+    overflow: hidden;
+}
+
+.roller .roller-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    transform: translateX(100%);
+    transition: transform 2s;
+}
+
+.roller:hover .roller-box {
+    transform: translateX(0);
+}
+
+.roller .roller-box2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    transform: translateX(-100%);
+    transition: transform 2s;
+}
+
+.roller:hover .roller-box2 {
+    transform: translateX(0);
+}
+
+.roller .roller-box-t {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    transform: translateY(-100%);
+    transition: transform 2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.roller:hover .roller-box-t {
+    transform: translateY(0);
+}
+
+.roller .roller-box-b {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    transform: translateY(100%);
+    transition: transform 2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.roller:hover .roller-box-b {
+    transform: translateY(0);
+}
+
+/* ========================================
+   VetECG Learn - Navbar
+   ======================================== */
+
+.ecg-navbar {
+    background-color: var(--ecg-navigation);
+    padding: 15px 0;
+}
+
+/* 網站名稱 */
+.ecg-navbar .navbar-brand {
+    color: #FFFFFF;
+    font-size: 24px;
+}
+
+/* 導覽列文字 */
+.ecg-navbar .nav-link {
+    color: #FFFFFF;
+    margin: 0 8px;
+}
+
+/* 滑鼠移入效果 */
+.ecg-navbar .nav-link:hover {
+    color: var(--ecg-accent-green);
+}
+
+/* 目前所在頁面 */
+.ecg-navbar .nav-link.active {
+    color: var(--ecg-accent-green);
+}
+
+/* 登入／註冊按鈕 */
+.ecg-login-btn {
+    background-color: var(--ecg-surface);
+    color: var(--ecg-primary);
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.ecg-login-btn:hover {
+    background-color: var(--ecg-hero);
+    color: var(--ecg-navigation);
+}
+
+
+/* ========================================
+   VetECG Learn - Hero
+   ======================================== */
+
+.ecg-hero {
+    background-color: var(--ecg-hero);
+    padding: 80px 0;
+}
+
+/* 左側內容 */
+.hero-content {
+    padding: 20px 0;
+}
+
+.hero-label {
+    color: var(--ecg-primary);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    color: var(--ecg-navigation);
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: var(--ecg-text);
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* 按鈕 */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-btn-primary {
+    background-color: var(--ecg-primary);
+    color: #FFFFFF;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.hero-btn-primary:hover {
+    background-color: var(--ecg-navigation);
+    color: #FFFFFF;
+}
+
+.hero-btn-outline {
+    border: 2px solid var(--ecg-primary);
+    color: var(--ecg-primary);
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.hero-btn-outline:hover {
+    background-color: var(--ecg-primary);
+    color: #FFFFFF;
+}
+
+/* 右側圖片預留區 */
+.hero-image {
+    background-color: var(--ecg-surface);
+    border: 2px dashed var(--ecg-accent-blue);
+    border-radius: 20px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image p {
+    color: var(--ecg-navigation);
+    margin-bottom: 0;
+}
+
+/* 手機版 */
+@media (max-width: 991px) {
+    .ecg-hero {
+        padding: 40px 0;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .hero-image {
+        height: 250px;
+        margin-top: 25px;
+    }
+}
+
+/* ========================================
+   VetECG Learn - Carousel 橫幅廣告
+   ======================================== */
+
+/* ===== Carousel 基礎設定 ===== */
+
+.ecg-banner {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ecg-navigation);
+}
+
+.ecg-banner .carousel-item {
+    position: relative;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* ========================================
+   三張幻燈片的專屬主題色
+   沿用 VetECG Learn 原有色票
+   ======================================== */
+
+/* Slide 01：專業醫療藍 */
+
+.ecg-banner .ecg-banner-blue {
+    --banner-accent: var(--ecg-accent-blue);
+    --banner-btn-text: #142D46;
+    --banner-overlay: 20, 45, 70;
+}
+
+
+/* Slide 02：清新醫療綠 */
+
+.ecg-banner .ecg-banner-green {
+    --banner-accent: var(--ecg-accent-green);
+    --banner-btn-text: var(--text-main);
+    --banner-overlay: 25, 61, 57;
+}
+
+
+/* Slide 03：溫暖米金色 */
+
+.ecg-banner .ecg-banner-warm {
+    --banner-accent: var(--ecg-warm);
+    --banner-btn-text: var(--ecg-text);
+    --banner-overlay: 36, 51, 65;
+}
+
+
+/* ========================================
+   背景圖片漸層遮罩
+   左側深色、右側逐漸透明
+   ======================================== */
+
+.ecg-banner .carousel-item::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        rgba(var(--banner-overlay), 0.97) 0%,
+        rgba(var(--banner-overlay), 0.92) 25%,
+        rgba(var(--banner-overlay), 0.78) 45%,
+        rgba(var(--banner-overlay), 0.40) 68%,
+        rgba(var(--banner-overlay), 0.08) 100%
+    );
+
+    z-index: 1;
+
+    /* 避免遮罩阻擋按鈕操作 */
+    pointer-events: none;
+}
+
+
+/* ========================================
+   Caption 左側垂直置中
+   ======================================== */
+
+.ecg-banner .ecg-banner-caption {
+    position: absolute;
+
+    top: 50%;
+    left: 10%;
+    right: auto;
+    bottom: auto;
+
+    transform: translateY(-50%);
+
+    width: 55%;
+    max-width: 680px;
+
+    /* 避免文案超出幻燈片高度 */
+    max-height: calc(100% - 80px);
+    overflow-y: auto;
+
+    padding: 10px 0;
+
+    text-align: left;
+    color: var(--ecg-surface);
+
+    z-index: 2;
+}
+
+
+/* ========================================
+   宣傳特色標籤
+   ======================================== */
+
+.ecg-banner .ecg-banner-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px 18px;
+    margin-bottom: 24px;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    color: var(--banner-accent);
+
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid var(--banner-accent);
+    border-radius: 30px;
+
+    backdrop-filter: blur(6px);
+}
+
+.ecg-banner .ecg-banner-label i {
+    font-size: 16px;
+}
+
+
+/* ========================================
+   英文輔助標題
+   ======================================== */
+
+.ecg-banner .ecg-banner-subtitle {
+    color: var(--banner-accent);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin-bottom: 14px;
+
+    opacity: 0.9;
+}
+
+
+/* ========================================
+   主標題
+   ======================================== */
+
+.ecg-banner .ecg-banner-title {
+    font-size: clamp(36px, 4.2vw, 68px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 2px;
+
+    color: var(--ecg-surface);
+
+    margin-bottom: 25px;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 主標題中的重點文字 */
+
+.ecg-banner .ecg-banner-title span {
+    color: var(--banner-accent);
+}
+
+
+/* ========================================
+   招生宣傳文案
+   ======================================== */
+
+.ecg-banner .ecg-banner-description {
+    max-width: 580px;
+
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+
+    color: rgba(255, 255, 255, 0.94);
+
+    margin-bottom: 32px;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   CTA 按鈕排列
+   ======================================== */
+
+.ecg-banner .ecg-banner-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 28px;
+}
+
+
+/* ========================================
+   主要 CTA 按鈕
+   ======================================== */
+
+.ecg-banner .ecg-banner-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 26px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    color: var(--banner-btn-text);
+    background-color: var(--banner-accent);
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* 主要按鈕 Hover */
+
+.ecg-banner .ecg-banner-btn:hover {
+    color: var(--banner-btn-text);
+    background-color: var(--ecg-surface);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 按鈕箭頭動畫 */
+
+.ecg-banner .ecg-banner-btn .fa-arrow-right {
+    transition: transform 0.3s ease;
+}
+
+.ecg-banner .ecg-banner-btn:hover .fa-arrow-right {
+    transform: translateX(4px);
+}
+
+
+/* ========================================
+   次要 CTA 透明外框按鈕
+   ======================================== */
+
+.ecg-banner .ecg-banner-btn-outline {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px 24px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    color: var(--ecg-surface);
+    background-color: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid var(--banner-accent);
+    border-radius: 8px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    backdrop-filter: blur(5px);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* 次要按鈕 Hover */
+
+.ecg-banner .ecg-banner-btn-outline:hover {
+    color: var(--banner-btn-text);
+    background-color: var(--banner-accent);
+
+    transform: translateY(-3px);
+}
+
+
+/* 鍵盤操作時的焦點提示 */
+
+.ecg-banner .ecg-banner-btn:focus-visible,
+.ecg-banner .ecg-banner-btn-outline:focus-visible {
+    outline: 3px solid var(--ecg-surface);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   底部特色資訊
+   ======================================== */
+
+.ecg-banner .ecg-banner-features {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px 22px;
+
+    font-size: 13px;
+    letter-spacing: 0.5px;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ecg-banner .ecg-banner-features span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.ecg-banner .ecg-banner-features i {
+    color: var(--banner-accent);
+}
+
+
+/* ========================================
+   Carousel 左右切換按鈕
+   保留 Bootstrap 原本切換功能
+   ======================================== */
+
+.ecg-banner .carousel-control-prev,
+.ecg-banner .carousel-control-next {
+    width: 6%;
+
+    opacity: 0.7;
+    z-index: 3;
+
+    transition: opacity 0.3s ease;
+}
+
+.ecg-banner .carousel-control-prev:hover,
+.ecg-banner .carousel-control-next:hover {
+    opacity: 1;
+}
+
+.ecg-banner .carousel-control-prev-icon,
+.ecg-banner .carousel-control-next-icon {
+    width: 42px;
+    height: 42px;
+
+    background-color: rgba(255, 255, 255, 0.12);
+    background-size: 45%;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* ========================================
+   底部幻燈片切換指示器
+   ======================================== */
+
+.ecg-banner .carousel-indicators {
+    align-items: center;
+
+    margin-bottom: 24px;
+
+    z-index: 4;
+}
+
+.ecg-banner .carousel-indicators button {
+    width: 22px;
+    height: 5px;
+
+    margin-left: 5px;
+    margin-right: 5px;
+
+    background-color: var(--ecg-surface);
+
+    border-radius: 10px;
+
+    opacity: 0.45;
+
+    transition:
+        width 0.3s ease,
+        opacity 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+/* 目前顯示的幻燈片 */
+
+.ecg-banner .carousel-indicators button.active {
+    width: 42px;
+    opacity: 1;
+}
+
+
+/* 第一張指示器 */
+
+.ecg-banner .carousel-indicators
+button:nth-child(1).active {
+    background-color: var(--ecg-accent-blue);
+}
+
+
+/* 第二張指示器 */
+
+.ecg-banner .carousel-indicators
+button:nth-child(2).active {
+    background-color: var(--ecg-accent-green);
+}
+
+
+/* 第三張指示器 */
+
+.ecg-banner .carousel-indicators
+button:nth-child(3).active {
+    background-color: var(--ecg-warm);
+}
+
+
+/* ========================================
+   RWD - 平板版
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    .ecg-banner .ecg-banner-caption {
+        left: 10%;
+        width: 72%;
+    }
+
+    .ecg-banner .ecg-banner-title {
+        font-size: 46px;
+        margin-bottom: 20px;
+    }
+
+    .ecg-banner .ecg-banner-description {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .ecg-banner .ecg-banner-label {
+        margin-bottom: 18px;
+    }
+
+    .ecg-banner .ecg-banner-subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .ecg-banner .carousel-item::before {
+        background: linear-gradient(
+            90deg,
+            rgba(var(--banner-overlay), 0.97) 0%,
+            rgba(var(--banner-overlay), 0.88) 40%,
+            rgba(var(--banner-overlay), 0.55) 75%,
+            rgba(var(--banner-overlay), 0.20) 100%
+        );
+    }
+
+}
+
+
+/* ========================================
+   RWD - 手機版
+   ======================================== */
+
+@media (max-width: 575px) {
+
+    .ecg-banner .ecg-banner-caption {
+        left: 10%;
+        right: 10%;
+
+        width: auto;
+        max-width: none;
+    }
+
+    /* 手機版增加背景遮罩深度 */
+
+    .ecg-banner .carousel-item::before {
+        background: linear-gradient(
+            90deg,
+            rgba(var(--banner-overlay), 0.94) 0%,
+            rgba(var(--banner-overlay), 0.86) 50%,
+            rgba(var(--banner-overlay), 0.65) 100%
+        );
+    }
+
+    /* 特色標籤 */
+
+    .ecg-banner .ecg-banner-label {
+        padding: 7px 12px;
+
+        font-size: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .ecg-banner .ecg-banner-label i {
+        font-size: 13px;
+    }
+
+    /* 英文輔助標題 */
+
+    .ecg-banner .ecg-banner-subtitle {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+
+        margin-bottom: 12px;
+    }
+
+    /* 主標題 */
+
+    .ecg-banner .ecg-banner-title {
+        font-size: clamp(27px, 7.5vw, 36px);
+        line-height: 1.4;
+        letter-spacing: 1px;
+
+        margin-bottom: 18px;
+    }
+
+    /* 招生文案 */
+
+    .ecg-banner .ecg-banner-description {
+        font-size: 14px;
+        line-height: 1.8;
+        letter-spacing: 0.3px;
+
+        margin-bottom: 22px;
+    }
+
+    /* CTA 按鈕 */
+
+    .ecg-banner .ecg-banner-actions {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .ecg-banner .ecg-banner-btn,
+    .ecg-banner .ecg-banner-btn-outline {
+        width: 100%;
+
+        padding: 12px 16px;
+
+        font-size: 14px;
+    }
+
+    /* 底部特色資訊 */
+
+    .ecg-banner .ecg-banner-features {
+        font-size: 11px;
+        gap: 8px 12px;
+    }
+
+    /* 左右切換按鈕 */
+
+    .ecg-banner .carousel-control-prev,
+    .ecg-banner .carousel-control-next {
+        width: 8%;
+    }
+
+    .ecg-banner .carousel-control-prev-icon,
+    .ecg-banner .carousel-control-next-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* 底部切換指示器 */
+
+    .ecg-banner .carousel-indicators {
+        margin-bottom: 15px;
+    }
+
+}
+
+
+/* ========================================
+   RWD - 螢幕高度較低的裝置
+   ======================================== */
+
+@media (max-height: 700px) {
+
+    .ecg-banner .ecg-banner-label {
+        margin-bottom: 12px;
+    }
+
+    .ecg-banner .ecg-banner-subtitle {
+        margin-bottom: 8px;
+    }
+
+    .ecg-banner .ecg-banner-title {
+        font-size: clamp(27px, 3.8vw, 48px);
+        margin-bottom: 12px;
+    }
+
+    .ecg-banner .ecg-banner-description {
+        font-size: 14px;
+        line-height: 1.7;
+
+        margin-bottom: 18px;
+    }
+
+    .ecg-banner .ecg-banner-actions {
+        margin-bottom: 12px;
+    }
+
+    .ecg-banner .ecg-banner-features {
+        display: none;
+    }
+
+}
+
+
+/* ========================================
+   無障礙 - 減少動畫設定
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ecg-banner .ecg-banner-btn,
+    .ecg-banner .ecg-banner-btn-outline,
+    .ecg-banner .ecg-banner-btn .fa-arrow-right,
+    .ecg-banner .carousel-indicators button {
+        transition: none;
+    }
+
+    .ecg-banner .ecg-banner-btn:hover,
+    .ecg-banner .ecg-banner-btn-outline:hover,
+    .ecg-banner .ecg-banner-btn:hover .fa-arrow-right {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   VetECG Learn - S01 社群連結
+   ======================================== */
+
+#s01.bg-secondary {
+    background-color: var(--ecg-navigation) !important;
+}
+
+#s01 .fa-brands {
+    color: var(--ecg-surface) !important;
+}
+
+#s01 .fa-brands:hover {
+    color: var(--ecg-accent-blue) !important;
+}
+
+
+/* ========================================
+   VetECG Learn - S02 Navbar
+   ======================================== */
+
+.navbar.bg-light {
+    background-color: var(--ecg-surface) !important;
+}
+
+.navbar .navbar-brand {
+    color: var(--ecg-navigation);
+}
+
+.navbar .navbar-brand i {
+    color: var(--ecg-primary);
+}
+
+.navbar .navbar-brand:hover {
+    color: var(--ecg-primary);
+}
+
+.navbar .nav-link {
+    color: var(--ecg-text);
+}
+
+.navbar .nav-link:hover {
+    color: var(--ecg-primary);
+}
+
+.navbar .nav-link.active {
+    color: var(--ecg-primary);
+}
+
+.navbar .navbar-toggler {
+    border-color: var(--ecg-primary);
+}
+
+
+/* ========================================
+   Navbar 登入與註冊按鈕
+   ======================================== */
+
+.navbar .btn-primary {
+    background-color: var(--ecg-primary);
+    border-color: var(--ecg-primary);
+    color: var(--ecg-surface);
+}
+
+.navbar .btn-primary:hover {
+    background-color: var(--ecg-navigation);
+    border-color: var(--ecg-navigation);
+}
+
+.navbar .btn-outline-primary {
+    color: var(--ecg-primary);
+    border-color: var(--ecg-primary);
+}
+
+.navbar .btn-outline-primary:hover {
+    background-color: var(--ecg-primary);
+    border-color: var(--ecg-primary);
+    color: var(--ecg-surface);
+}
+
+/* ========================================
+   VetECG Learn - 會員 Modal
+   ======================================== */
+
+#exampleModal .modal-content,
+#loginModal .modal-content {
+    background-color: var(--ecg-surface);
+    color: var(--ecg-text);
+}
+
+/* Modal 標題 */
+
+#exampleModal .modal-header,
+#loginModal .modal-header {
+    background-color: var(--ecg-navigation);
+    color: var(--ecg-surface);
+}
+
+/* 關閉按鈕 */
+
+#exampleModal .btn-close,
+#loginModal .btn-close {
+    filter: invert(1);
+}
+
+/* 表單文字 */
+
+#exampleModal .form-label,
+#loginModal .form-label {
+    color: var(--ecg-navigation);
+}
+
+/* 表單輸入框 */
+
+#exampleModal .form-control,
+#loginModal .form-control {
+    color: var(--ecg-text);
+    background-color: var(--ecg-surface);
+    border-color: var(--border);
+}
+
+/* 表單焦點 */
+
+#exampleModal .form-control:focus,
+#loginModal .form-control:focus {
+    border-color: var(--ecg-accent-blue);
+    box-shadow: 0 0 0 0.2rem rgba(114, 183, 255, 0.2);
+}
+
+/* 會員須知 */
+
+#exampleModal .bg-light {
+    background-color: var(--ecg-hero) !important;
+    color: var(--ecg-text);
+}
+
+#exampleModal .bg-light h5 {
+    color: var(--ecg-primary);
+}
+
+/* 主要按鈕 */
+
+#exampleModal .btn-primary,
+#loginModal .btn-primary {
+    background-color: var(--ecg-primary);
+    border-color: var(--ecg-primary);
+    color: var(--ecg-surface);
+}
+
+#exampleModal .btn-primary:hover,
+#loginModal .btn-primary:hover {
+    background-color: var(--ecg-navigation);
+    border-color: var(--ecg-navigation);
+}
+
+/* 取消按鈕 */
+
+#exampleModal .btn-secondary,
+#loginModal .btn-secondary {
+    background-color: var(--ecg-background);
+    border-color: var(--border);
+    color: var(--ecg-text);
+}
+
+#exampleModal .btn-secondary:hover,
+#loginModal .btn-secondary:hover {
+    background-color: var(--ecg-hero);
+    color: var(--ecg-navigation);
+}
+
+/* 登入與註冊切換連結 */
+
+#exampleModal .modal-footer a,
+#loginModal .modal-footer a {
+    color: var(--ecg-primary);
+}
+
+#exampleModal .modal-footer a:hover,
+#loginModal .modal-footer a:hover {
+    color: var(--ecg-navigation);
+}
+
+
+
+/* ========================================
+   S02 - 會員須知同意開關
+   ======================================== */
+
+/* 開關選取顏色 */
+#exampleModal .form-check-input:checked {
+    background-color: var(--ecg-primary);
+    border-color: var(--ecg-primary);
+}
+
+/* 開關焦點顏色 */
+#exampleModal .form-check-input:focus {
+    border-color: var(--ecg-accent-blue);
+    box-shadow: 0 0 0 0.2rem rgba(114, 183, 255, 0.2);
+}
+
+/* 開關文字顏色 */
+#exampleModal .form-check-label {
+    color: var(--ecg-text);
+}
+
+/* 禁用按鈕顏色 */
+#registerBtn:disabled {
+    background-color: #ADB5BD;
+    border-color: #ADB5BD;
+    color: var(--ecg-surface);
+}
+
+
+/* S03 防止動畫產生水平捲軸 */
+#s03 .ecg-banner-caption {
+    overflow-x: hidden;
+}
+
+/* ========================================
+   VetECG Learn - S04
+   品牌理念與心臟醫療資源統計
+   ======================================== */
+
+
+/* ========================================
+   S04 區塊基礎設定
+   ======================================== */
+
+#s04 {
+    position: relative;
+
+    padding: 90px 0;
+
+    background: linear-gradient(
+        180deg,
+        var(--ecg-surface) 0%,
+        var(--ecg-surface) 35%,
+        var(--ecg-hero) 100%
+    );
+
+    color: var(--ecg-text);
+
+    overflow: hidden;
+}
+
+
+/* 區塊上方品牌裝飾線 */
+
+#s04::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        var(--ecg-navigation),
+        var(--ecg-primary),
+        var(--ecg-accent-blue),
+        var(--ecg-accent-green)
+    );
+}
+
+
+/* ========================================
+   左側品牌背景圖片
+   ======================================== */
+
+#s04 .ecg-resource-image {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+
+    padding: 28px;
+
+    background-color: var(--ecg-navigation);
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* 圖片漸層遮罩：上淺下深 */
+
+#s04 .ecg-resource-image::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        180deg,
+        rgba(36, 51, 65, 0.25) 0%,
+        rgba(41, 75, 108, 0.15) 30%,
+        rgba(41, 75, 108, 0.55) 65%,
+        rgba(36, 51, 65, 0.96) 100%
+    );
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* 圖片內側裝飾框線 */
+
+#s04 .ecg-resource-image::after {
+    content: "";
+
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   網站成立年份標籤
+   ======================================== */
+
+#s04 .ecg-resource-year {
+    position: relative;
+
+    align-self: flex-start;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: var(--ecg-surface);
+
+    background-color: rgba(36, 51, 65, 0.45);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+
+    backdrop-filter: blur(6px);
+
+    z-index: 3;
+}
+
+#s04 .ecg-resource-year i {
+    color: var(--ecg-accent-green);
+}
+
+
+/* ========================================
+   左側圖片品牌標語
+   ======================================== */
+
+#s04 .ecg-resource-image-content {
+    position: relative;
+
+    padding-bottom: 8px;
+
+    color: var(--ecg-surface);
+
+    z-index: 3;
+}
+
+
+/* 品牌名稱 */
+
+#s04 .ecg-resource-brand {
+    margin-bottom: 15px;
+
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: var(--ecg-accent-green);
+}
+
+
+/* 圖片主標語 */
+
+#s04 .ecg-resource-image-content h3 {
+    margin-bottom: 18px;
+
+    font-size: clamp(25px, 2.5vw, 36px);
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: var(--ecg-surface);
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 圖片標語強調文字 */
+
+#s04 .ecg-resource-image-content h3 span {
+    color: var(--ecg-accent-green);
+}
+
+
+/* 圖片底部英文標語 */
+
+#s04 .ecg-resource-image-content p {
+    margin-bottom: 0;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+
+    color: var(--ecg-hero);
+}
+
+
+/* ========================================
+   右側品牌介紹區塊
+   ======================================== */
+
+#s04 .ecg-resource-content {
+    padding: 8px 0;
+}
+
+
+/* 英文輔助標題 */
+
+#s04 .ecg-resource-subtitle {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: var(--ecg-primary);
+}
+
+
+/* 英文標題左側裝飾線 */
+
+#s04 .ecg-resource-subtitle::before {
+    content: "";
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 3px;
+
+    background-color: var(--ecg-primary);
+
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   右側品牌主標題
+   ======================================== */
+
+#s04 .ecg-resource-title {
+    margin-bottom: 32px;
+
+    font-size: clamp(30px, 3.2vw, 48px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 1px;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 主標題關鍵文字 */
+
+#s04 .ecg-resource-title span {
+    color: var(--ecg-primary);
+}
+
+
+/* ========================================
+   四組品牌理念介紹
+   ======================================== */
+
+#s04 .ecg-resource-story {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+
+/* 最後一組不保留多餘下方間距 */
+
+#s04 .ecg-resource-story:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 品牌理念圖示 */
+
+#s04 .ecg-resource-story-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 18px;
+
+    color: var(--ecg-primary);
+    background-color: var(--ecg-hero);
+
+    border: 1px solid rgba(32, 93, 150, 0.08);
+    border-radius: 12px;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* 圖示 Hover 效果 */
+
+#s04 .ecg-resource-story:hover .ecg-resource-story-icon {
+    color: var(--ecg-surface);
+    background-color: var(--ecg-primary);
+
+    transform: translateY(-3px);
+}
+
+
+/* 文字內容區塊 */
+
+#s04 .ecg-resource-story-text {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* 品牌理念小標題 */
+
+#s04 .ecg-resource-story-text h3 {
+    margin-bottom: 8px;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 品牌介紹內文 */
+
+#s04 .ecg-resource-story-text p {
+    margin-bottom: 0;
+
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+
+    color: var(--ecg-text);
+}
+
+
+/* ========================================
+   下方醫療資源統計區塊
+   ======================================== */
+
+#s04 .ecg-resource-statistics {
+    margin-top: 55px;
+    padding-top: 40px;
+
+    border-top: 1px solid rgba(41, 75, 108, 0.15);
+}
+
+
+/* 統計區塊標題排列 */
+
+#s04 .ecg-resource-stat-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 28px;
+}
+
+
+/* 統計區塊中文標題 */
+
+#s04 .ecg-resource-stat-title {
+    margin-bottom: 10px;
+
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 700;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 統計區塊說明 */
+
+#s04 .ecg-resource-stat-description {
+    margin-bottom: 0;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   資料年份與狀態標籤
+   ======================================== */
+
+#s04 .ecg-resource-data-label {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    font-size: 12px;
+    letter-spacing: 0.5px;
+
+    color: var(--ecg-primary);
+
+    background-color: var(--ecg-surface);
+
+    border: 1px solid var(--border-light);
+    border-radius: 30px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* ========================================
+   四組區域專屬色彩
+   沿用既有色票，不重新定義全域變數
+   ======================================== */
+
+/* 北部：品牌醫療藍 */
+
+#s04 .ecg-stat-north {
+    --stat-accent: var(--ecg-primary);
+    --stat-icon-bg: var(--ecg-hero);
+}
+
+
+/* 中部：藍綠色 */
+
+#s04 .ecg-stat-central {
+    --stat-accent: var(--teal-700);
+    --stat-icon-bg: var(--teal-100);
+}
+
+
+/* 南部：醫療綠 */
+
+#s04 .ecg-stat-south {
+    --stat-accent: var(--green-700);
+    --stat-icon-bg: var(--ecg-accent-green);
+}
+
+
+/* 東部：科技藍 */
+
+#s04 .ecg-stat-east {
+    --stat-accent: var(--blue-700);
+    --stat-icon-bg: var(--blue-100);
+}
+
+
+/* ========================================
+   統計數據卡片
+   ======================================== */
+
+#s04 .ecg-stat-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    height: 100%;
+
+    padding: 30px 15px 26px;
+
+    text-align: center;
+
+    background-color: var(--ecg-surface);
+
+    border: 1px solid rgba(41, 75, 108, 0.10);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* 卡片上方主題裝飾線 */
+
+#s04 .ecg-stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background-color: var(--stat-accent);
+}
+
+
+/* 卡片 Hover 效果 */
+
+#s04 .ecg-stat-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--stat-accent);
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* ========================================
+   統計卡片圖示
+   ======================================== */
+
+#s04 .ecg-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 18px;
+
+    font-size: 23px;
+
+    color: var(--stat-accent);
+    background-color: var(--stat-icon-bg);
+
+    border-radius: 50%;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* 卡片 Hover 時同步改變圖示 */
+
+#s04 .ecg-stat-card:hover .ecg-stat-icon {
+    color: var(--ecg-surface);
+    background-color: var(--stat-accent);
+
+    transform: scale(1.08);
+}
+
+
+/* ========================================
+   統計卡片英文區域名稱
+   ======================================== */
+
+#s04 .ecg-stat-en {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.5;
+
+    color: var(--text-secondary);
+}
+
+
+/* 中文區域名稱 */
+
+#s04 .ecg-stat-name {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* ========================================
+   統計數字與單位
+   ======================================== */
+
+#s04 .ecg-stat-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 6px;
+
+    margin-bottom: 10px;
+}
+
+
+/* 數字本身：預留 CounterUp 動畫使用 */
+
+#s04 .ecg-stat-number {
+    font-size: clamp(44px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: -1px;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--stat-accent);
+}
+
+
+/* 數字單位 */
+
+#s04 .ecg-stat-unit {
+    font-size: 17px;
+    font-weight: 400;
+
+    color: var(--text-secondary);
+}
+
+
+/* 數字下方說明 */
+
+#s04 .ecg-stat-description {
+    margin-top: auto;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   資料說明與免責聲明
+   ======================================== */
+
+#s04 .ecg-resource-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 28px;
+    padding: 20px 24px;
+
+    background-color: rgba(255, 235, 201, 0.45);
+
+    border: 1px solid rgba(146, 124, 77, 0.15);
+    border-left: 4px solid var(--warning);
+    border-radius: 8px;
+}
+
+
+/* 提示圖示 */
+
+#s04 .ecg-resource-notice > i {
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    font-size: 18px;
+
+    color: var(--warning);
+}
+
+
+/* 提示標題 */
+
+#s04 .ecg-resource-notice h4 {
+    margin-bottom: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 提示文字 */
+
+#s04 .ecg-resource-notice p {
+    margin-bottom: 0;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    color: var(--ecg-text);
+}
+
+
+/* ========================================
+   RWD - 平板版
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    #s04 {
+        padding: 65px 0;
+    }
+
+    #s04 .ecg-resource-image {
+        min-height: 420px;
+
+        padding: 22px;
+    }
+
+    #s04 .ecg-resource-title {
+        font-size: 34px;
+
+        margin-bottom: 25px;
+    }
+
+    #s04 .ecg-resource-story {
+        gap: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    #s04 .ecg-resource-story-icon {
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+    }
+
+    #s04 .ecg-resource-story-text h3 {
+        font-size: 16px;
+    }
+
+    #s04 .ecg-resource-story-text p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    #s04 .ecg-resource-statistics {
+        margin-top: 40px;
+        padding-top: 30px;
+    }
+
+    #s04 .ecg-stat-card {
+        padding: 24px 10px 20px;
+    }
+
+    #s04 .ecg-stat-name {
+        font-size: 18px;
+    }
+
+    #s04 .ecg-stat-en {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    #s04 .ecg-stat-description {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   RWD - 手機與小型平板
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    #s04 {
+        padding: 45px 0;
+    }
+
+    /* 手機版圖片改為橫向品牌 Banner */
+
+    #s04 .ecg-resource-image {
+        height: 320px;
+        min-height: 320px;
+
+        padding: 24px;
+
+        border-radius: 12px;
+    }
+
+    #s04 .ecg-resource-image-content h3 {
+        font-size: 28px;
+    }
+
+    #s04 .ecg-resource-content {
+        padding: 5px 0;
+    }
+
+    #s04 .ecg-resource-title {
+        font-size: 32px;
+
+        margin-bottom: 25px;
+    }
+
+    #s04 .ecg-resource-stat-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #s04 .ecg-resource-stat-title {
+        font-size: 26px;
+    }
+
+    #s04 .ecg-resource-stat-description {
+        font-size: 14px;
+    }
+
+    #s04 .ecg-stat-card {
+        padding: 24px 12px;
+    }
+
+    #s04 .ecg-stat-number {
+        font-size: 48px;
+    }
+
+}
+
+
+/* ========================================
+   RWD - 小型手機
+   ======================================== */
+
+@media (max-width: 575px) {
+
+    #s04 {
+        padding: 35px 0;
+    }
+
+    #s04 .ecg-resource-image {
+        height: 280px;
+        min-height: 280px;
+
+        padding: 22px;
+    }
+
+    #s04 .ecg-resource-year {
+        font-size: 10px;
+
+        padding: 7px 12px;
+    }
+
+    #s04 .ecg-resource-brand {
+        font-size: 13px;
+
+        margin-bottom: 10px;
+    }
+
+    #s04 .ecg-resource-image-content h3 {
+        font-size: 26px;
+
+        margin-bottom: 12px;
+    }
+
+    #s04 .ecg-resource-image-content p {
+        font-size: 9px;
+    }
+
+    #s04 .ecg-resource-subtitle {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+
+        margin-bottom: 12px;
+    }
+
+    #s04 .ecg-resource-title {
+        font-size: clamp(25px, 7vw, 32px);
+
+        letter-spacing: 0;
+    }
+
+    #s04 .ecg-resource-story {
+        gap: 12px;
+    }
+
+    #s04 .ecg-resource-story-icon {
+        width: 36px;
+        height: 36px;
+
+        font-size: 15px;
+
+        border-radius: 9px;
+    }
+
+    #s04 .ecg-resource-story-text h3 {
+        font-size: 15px;
+    }
+
+    #s04 .ecg-resource-story-text p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    #s04 .ecg-resource-statistics {
+        margin-top: 30px;
+        padding-top: 25px;
+    }
+
+    #s04 .ecg-stat-card {
+        padding: 22px 8px 18px;
+
+        border-radius: 10px;
+    }
+
+    #s04 .ecg-stat-icon {
+        width: 46px;
+        height: 46px;
+
+        font-size: 19px;
+
+        margin-bottom: 12px;
+    }
+
+    #s04 .ecg-stat-en {
+        font-size: 8px;
+        letter-spacing: 0.3px;
+    }
+
+    #s04 .ecg-stat-name {
+        font-size: 17px;
+
+        margin-bottom: 8px;
+    }
+
+    #s04 .ecg-stat-number {
+        font-size: 44px;
+    }
+
+    #s04 .ecg-stat-unit {
+        font-size: 14px;
+    }
+
+    #s04 .ecg-stat-description {
+        font-size: 11px;
+    }
+
+    #s04 .ecg-resource-notice {
+        gap: 10px;
+
+        padding: 16px;
+    }
+
+    #s04 .ecg-resource-notice p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   無障礙 - 減少動畫設定
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #s04 .ecg-stat-card,
+    #s04 .ecg-stat-icon,
+    #s04 .ecg-resource-story-icon {
+        transition: none;
+    }
+
+    #s04 .ecg-stat-card:hover,
+    #s04 .ecg-stat-card:hover .ecg-stat-icon,
+    #s04 .ecg-resource-story:hover .ecg-resource-story-icon {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   VetECG Learn - S05
+   核心理念與品牌精神
+   ======================================== */
+
+
+/* ========================================
+   區塊基礎設定
+   ======================================== */
+
+#s05 {
+    position: relative;
+
+    padding: 90px 0;
+
+    background: linear-gradient(
+        180deg,
+        var(--ecg-background) 0%,
+        var(--ecg-surface) 100%
+    );
+
+    color: var(--ecg-text);
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   區塊標題區域
+   ======================================== */
+
+#s05 .ecg-values-header {
+    max-width: 800px;
+
+    margin: 0 auto 48px;
+}
+
+
+/* 英文輔助標題 */
+
+#s05 .ecg-values-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    color: var(--ecg-primary);
+}
+
+
+/* 英文標題左右裝飾線 */
+
+#s05 .ecg-values-subtitle::before,
+#s05 .ecg-values-subtitle::after {
+    content: "";
+
+    width: 28px;
+    height: 3px;
+
+    background-color: var(--ecg-primary);
+
+    border-radius: 10px;
+}
+
+
+/* 中文主標題 */
+
+#s05 .ecg-values-title {
+    margin-bottom: 20px;
+
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 1px;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 主標題關鍵文字 */
+
+#s05 .ecg-values-title span {
+    color: var(--ecg-primary);
+}
+
+
+/* 區塊介紹文案 */
+
+#s05 .ecg-values-intro {
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   三大核心理念專屬配色
+   沿用既有品牌色票
+   ======================================== */
+
+
+/* 理念 01：科學為本 */
+
+#s05 .ecg-value-science {
+    --value-accent: var(--ecg-primary);
+    --value-icon-bg: var(--ecg-hero);
+}
+
+
+/* 理念 02：知識共享 */
+
+#s05 .ecg-value-education {
+    --value-accent: var(--teal-700);
+    --value-icon-bg: var(--ecg-accent-green);
+}
+
+
+/* 理念 03：以生命為核心 */
+
+#s05 .ecg-value-care {
+    --value-accent: var(--ecg-navigation);
+    --value-icon-bg: var(--ecg-warm);
+}
+
+
+/* ========================================
+   核心理念卡片
+   ======================================== */
+
+#s05 .ecg-value-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    height: 100%;
+
+    padding: 40px 28px 35px;
+
+    text-align: center;
+
+    background-color: var(--ecg-surface);
+
+    border: 1px solid rgba(41, 75, 108, 0.10);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* 卡片頂部主題裝飾線 */
+
+#s05 .ecg-value-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background-color: var(--value-accent);
+}
+
+
+/* 卡片 Hover 動畫 */
+
+#s05 .ecg-value-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--value-accent);
+
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* ========================================
+   核心理念圖示
+   ======================================== */
+
+#s05 .ecg-value-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 100px;
+    height: 100px;
+
+    margin-bottom: 25px;
+
+    font-size: 42px;
+
+    color: var(--value-accent);
+    background-color: var(--value-icon-bg);
+
+    border: 1px solid rgba(41, 75, 108, 0.08);
+    border-radius: 50%;
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* 卡片 Hover 時同步改變圖示 */
+
+#s05 .ecg-value-card:hover .ecg-value-icon {
+    transform: scale(1.08);
+
+    background-color: var(--value-accent);
+
+    color: var(--ecg-surface);
+}
+
+
+/* ========================================
+   理念英文標題
+   ======================================== */
+
+#s05 .ecg-value-en {
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    color: var(--value-accent);
+}
+
+
+/* ========================================
+   理念中文標題
+   ======================================== */
+
+#s05 .ecg-value-title {
+    margin-bottom: 18px;
+
+    font-size: clamp(23px, 2.3vw, 30px);
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* ========================================
+   理念標題下方裝飾線
+   ======================================== */
+
+#s05 .ecg-value-line {
+    width: 35px;
+    height: 3px;
+
+    margin-bottom: 22px;
+
+    background-color: var(--value-accent);
+
+    border-radius: 10px;
+
+    transition: width 0.3s ease;
+}
+
+
+/* Hover 時裝飾線延伸 */
+
+#s05 .ecg-value-card:hover .ecg-value-line {
+    width: 60px;
+}
+
+
+/* ========================================
+   理念介紹文案
+   ======================================== */
+
+#s05 .ecg-value-description {
+    width: 100%;
+
+    margin-bottom: 0;
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: 0.3px;
+
+    text-align: left;
+
+    color: var(--ecg-text);
+}
+
+
+/* ========================================
+   底部品牌精神標語
+   ======================================== */
+
+#s05 .ecg-values-footer {
+    max-width: 700px;
+
+    margin: 45px auto 0;
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(41, 75, 108, 0.12);
+}
+
+
+/* 品牌心電圖圖示 */
+
+#s05 .ecg-values-footer i {
+    margin-bottom: 12px;
+
+    font-size: 25px;
+
+    color: var(--ecg-primary);
+}
+
+
+/* 英文品牌標語 */
+
+#s05 .ecg-values-footer p {
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: var(--ecg-primary);
+}
+
+
+/* 中文品牌標語 */
+
+#s05 .ecg-values-footer span {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+
+/* ========================================
+   RWD - 平板版
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    #s05 {
+        padding: 65px 0;
+    }
+
+    #s05 .ecg-values-header {
+        margin-bottom: 35px;
+    }
+
+    #s05 .ecg-values-title {
+        font-size: 34px;
+    }
+
+    #s05 .ecg-values-intro {
+        font-size: 15px;
+    }
+
+    #s05 .ecg-value-card {
+        padding: 30px 18px;
+    }
+
+    #s05 .ecg-value-icon {
+        width: 80px;
+        height: 80px;
+
+        font-size: 34px;
+
+        margin-bottom: 20px;
+    }
+
+    #s05 .ecg-value-title {
+        font-size: 23px;
+    }
+
+    #s05 .ecg-value-description {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+}
+
+
+/* ========================================
+   RWD - 手機與小型平板
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    #s05 {
+        padding: 45px 0;
+    }
+
+    #s05 .ecg-values-header {
+        margin-bottom: 30px;
+    }
+
+    #s05 .ecg-values-title {
+        font-size: 30px;
+    }
+
+    /* 手機版主標題分為兩行 */
+
+    #s05 .ecg-values-title span {
+        display: block;
+    }
+
+    #s05 .ecg-values-intro {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    #s05 .ecg-value-card {
+        padding: 30px 25px;
+
+        border-radius: 12px;
+    }
+
+    #s05 .ecg-value-icon {
+        width: 85px;
+        height: 85px;
+
+        font-size: 36px;
+    }
+
+    #s05 .ecg-value-title {
+        font-size: 25px;
+    }
+
+    #s05 .ecg-value-description {
+        max-width: 500px;
+
+        font-size: 15px;
+    }
+
+    #s05 .ecg-values-footer {
+        margin-top: 30px;
+        padding-top: 25px;
+    }
+
+}
+
+
+/* ========================================
+   RWD - 小型手機
+   ======================================== */
+
+@media (max-width: 575px) {
+
+    #s05 {
+        padding: 35px 0;
+    }
+
+    #s05 .ecg-values-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+
+        gap: 10px;
+    }
+
+    #s05 .ecg-values-subtitle::before,
+    #s05 .ecg-values-subtitle::after {
+        width: 18px;
+    }
+
+    #s05 .ecg-values-title {
+        font-size: 27px;
+    }
+
+    #s05 .ecg-value-card {
+        padding: 28px 22px;
+    }
+
+    #s05 .ecg-value-icon {
+        width: 75px;
+        height: 75px;
+
+        font-size: 32px;
+
+        margin-bottom: 18px;
+    }
+
+    #s05 .ecg-value-en {
+        font-size: 11px;
+    }
+
+    #s05 .ecg-value-title {
+        font-size: 24px;
+    }
+
+    #s05 .ecg-value-description {
+        font-size: 14px;
+    }
+
+    #s05 .ecg-values-footer p {
+        font-size: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    #s05 .ecg-values-footer span {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   無障礙 - 減少動畫設定
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #s05 .ecg-value-card,
+    #s05 .ecg-value-icon,
+    #s05 .ecg-value-line {
+        transition: none;
+    }
+
+    #s05 .ecg-value-card:hover,
+    #s05 .ecg-value-card:hover .ecg-value-icon {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   S06 經營理念
+   VetECG Learn
+   ======================================== */
+
+
+/* 區塊基礎設定 */
+
+#s06 {
+    background-color: var(--ecg-hero);
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   左側圖片
+   ======================================== */
+
+#s06 .ecg-philosophy-image {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+
+/* ========================================
+   右側文字區域
+   ======================================== */
+
+#s06 .ecg-philosophy-content {
+    padding: 70px 20px 70px 50px;
+}
+
+
+/* 英文輔助標題 */
+
+#s06 .ecg-philosophy-subtitle {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    color: var(--ecg-primary);
+}
+
+
+/* 英文標題前方裝飾線 */
+
+#s06 .ecg-philosophy-subtitle::before {
+    content: "";
+
+    width: 30px;
+    height: 3px;
+
+    background-color: var(--ecg-primary);
+
+    border-radius: 5px;
+}
+
+
+/* 中文主標題 */
+
+#s06 .ecg-philosophy-title {
+    margin-bottom: 18px;
+
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 標題強調色 */
+
+#s06 .ecg-philosophy-title span {
+    color: var(--ecg-primary);
+}
+
+
+/* 精神標語 */
+
+#s06 .ecg-philosophy-slogan {
+    margin-bottom: 25px;
+    padding-left: 15px;
+
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+
+    color: var(--ecg-primary);
+
+    border-left: 4px solid var(--ecg-accent-blue);
+}
+
+
+/* 主要內文 */
+
+#s06 .ecg-philosophy-description {
+    margin-bottom: 18px;
+
+    font-size: 15px;
+    line-height: 1.95;
+    letter-spacing: 0.5px;
+
+    color: var(--ecg-text);
+}
+
+
+/* ========================================
+   查看更多按鈕
+   ======================================== */
+
+#s06 .ecg-philosophy-btn {
+    margin-top: 10px;
+
+    padding: 12px 25px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--ecg-surface);
+    background-color: var(--ecg-primary);
+
+    border: 1px solid var(--ecg-primary);
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* 按鈕 Hover */
+
+#s06 .ecg-philosophy-btn:hover {
+    color: var(--ecg-surface);
+    background-color: var(--ecg-navigation);
+
+    border-color: var(--ecg-navigation);
+
+    transform: translateY(-3px);
+}
+
+
+/* 箭頭動畫 */
+
+#s06 .ecg-philosophy-btn i {
+    transition: transform 0.3s ease;
+}
+
+#s06 .ecg-philosophy-btn:hover i {
+    transform: translateX(4px);
+}
+
+
+/* ========================================
+   下方兩項經營精神
+   ======================================== */
+
+#s06 .ecg-philosophy-details {
+    margin-top: 30px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(41, 75, 108, 0.18);
+}
+
+
+/* 精神理念內容 */
+
+#s06 .ecg-philosophy-item {
+    height: 100%;
+}
+
+
+/* 理念圖示 */
+
+#s06 .ecg-philosophy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 18px;
+
+    font-size: 26px;
+
+    color: var(--ecg-navigation);
+
+    border-radius: 12px;
+}
+
+
+/* 關懷理念配色 */
+
+#s06 .ecg-philosophy-care .ecg-philosophy-icon {
+    background-color: var(--ecg-accent-green);
+}
+
+
+/* 創新理念配色 */
+
+#s06 .ecg-philosophy-innovation .ecg-philosophy-icon {
+    background-color: var(--ecg-warm);
+}
+
+
+/* 理念英文小標 */
+
+#s06 .ecg-philosophy-item-en {
+    margin-bottom: 8px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: var(--ecg-primary);
+}
+
+
+/* 理念中文標題 */
+
+#s06 .ecg-philosophy-item-title {
+    margin-bottom: 12px;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    color: var(--ecg-navigation);
+}
+
+
+/* 理念內文 */
+
+#s06 .ecg-philosophy-item p {
+    margin-bottom: 0;
+
+    font-size: 14px;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+
+    color: var(--ecg-text);
+}
+
+
+/* ========================================
+   RWD 平板版
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    #s06 .ecg-philosophy-content {
+        padding: 45px 15px 45px 35px;
+    }
+
+    #s06 .ecg-philosophy-title {
+        font-size: 36px;
+    }
+
+    #s06 .ecg-philosophy-slogan {
+        font-size: 16px;
+    }
+
+    #s06 .ecg-philosophy-description {
+        font-size: 14px;
+    }
+
+    #s06 .ecg-philosophy-item-title {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ========================================
+   RWD 手機版
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    /* 取消圖片絕對定位 */
+
+    #s06 .ecg-philosophy-image {
+        position: relative !important;
+
+        width: 100%;
+        height: 320px;
+    }
+
+    #s06 .ecg-philosophy-content {
+        padding: 35px 20px;
+    }
+
+    #s06 .ecg-philosophy-title {
+        font-size: 32px;
+    }
+
+    #s06 .ecg-philosophy-slogan {
+        font-size: 16px;
+    }
+
+    #s06 .ecg-philosophy-description {
+        font-size: 15px;
+    }
+
+    #s06 .ecg-philosophy-details {
+        margin-top: 25px;
+    }
+
+    #s06 .ecg-philosophy-item-title {
+        font-size: 23px;
+    }
+
+}
+
+
+/* 小型手機 */
+
+@media (max-width: 575px) {
+
+    #s06 .ecg-philosophy-image {
+        height: 250px;
+    }
+
+    #s06 .ecg-philosophy-title {
+        font-size: 30px;
+    }
+
+}
+
+
+/* 減少動畫設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #s06 .ecg-philosophy-btn,
+    #s06 .ecg-philosophy-btn i {
+        transition: none;
+    }
+
+    #s06 .ecg-philosophy-btn:hover,
+    #s06 .ecg-philosophy-btn:hover i {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   S08 精選衛教文章
+   ======================================== */
+
+/* 區塊背景 */
+#s08 {
+    background-color: var(--ecg-hero);
+    color: var(--ecg-text);
+    padding: 70px 0;
+    overflow: hidden;
+}
+
+/* 左側文字區域 */
+#s08 .container > .row > .col-md-7 {
+    padding-right: 50px;
+}
+
+/* 定義清單 */
+#s08 dl {
+    margin-bottom: 0;
+}
+
+/* 主要項目標題 */
+#s08 dt {
+    color: var(--ecg-primary);
+    font-size: 18px;
+    font-weight: 700;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+/* 文章介紹內容 */
+#s08 dd {
+    color: var(--ecg-text);
+    font-size: 16px;
+    line-height: 1.9;
+    padding-top: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 0;
+}
+
+/* 主要清單分隔線 */
+#s08 .col-md-7 > dl > dt,
+#s08 .col-md-7 > dl > dd {
+    border-bottom: 1px solid rgba(32, 93, 150, 0.15);
+}
+
+/* 精選文章標籤 */
+#s08 .col-md-7 > dl > dt:first-child {
+    color: var(--ecg-primary);
+    font-size: 20px;
+}
+
+/* 精選文章主標題 */
+#s08 .col-md-7 > dl > dd:nth-child(2) {
+    color: var(--ecg-navigation);
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+/* 文章內文段落 */
+#s08 p {
+    margin-bottom: 15px;
+    line-height: 1.9;
+}
+
+#s08 p:last-child {
+    margin-bottom: 0;
+}
+
+/* 巢狀學習重點區塊 */
+#s08 dl dl {
+    background-color: var(--ecg-surface);
+    border-left: 4px solid var(--ecg-accent-blue);
+    border-radius: 6px;
+    padding: 15px;
+    margin: 0;
+}
+
+/* 巢狀清單標題 */
+#s08 dl dl dt {
+    color: var(--ecg-navigation);
+    font-size: 16px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* 巢狀清單內文 */
+#s08 dl dl dd {
+    font-size: 15px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* 右側背景圖片 */
+#s08 .bg-img {
+    right: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========================================
+   RWD 平板版
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    #s08 {
+        padding: 45px 0;
+    }
+
+    #s08 .container > .row > .col-md-7 {
+        padding-right: 25px;
+    }
+
+    #s08 dt {
+        font-size: 16px;
+    }
+
+    #s08 dd {
+        font-size: 15px;
+    }
+
+    #s08 .col-md-7 > dl > dd:nth-child(2) {
+        font-size: 24px;
+    }
+
+}
+
+/* ========================================
+   RWD 手機版
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    #s08 {
+        padding: 35px 0;
+    }
+
+    #s08 .container > .row > .col-md-7 {
+        padding-right: 12px;
+    }
+
+    #s08 .col-md-7 > dl > dd:nth-child(2) {
+        font-size: 24px;
+    }
+
+}
+
+/* 小型手機 */
+@media (max-width: 575px) {
+
+    #s08 dt {
+        font-size: 17px;
+        padding-top: 15px;
+        padding-bottom: 5px;
+    }
+
+    #s08 dd {
+        font-size: 15px;
+        padding-top: 5px;
+        padding-bottom: 15px;
+    }
+
+    #s08 .col-md-7 > dl > dt {
+        border-bottom: none;
+    }
+
+    #s08 dl dl dt {
+        margin-bottom: 8px;
+    }
+
+}
+
+/* ========================================
+   S09 醫療資源地圖與問題回報
+   ======================================== */
+
+/* Section 背景 */
+
+#s09 {
+    background-color: var(--ecg-background);
+    color: var(--ecg-text);
+    padding: 70px 0;
+}
+
+/* 地圖區域 */
+
+#s09 iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(32, 93, 150, 0.12);
+}
+
+/* 右側表單區域 */
+
+#s09 .col-md-6:last-child {
+    background-color: var(--ecg-surface);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(32, 93, 150, 0.08);
+}
+
+/* 問題回報標題 */
+
+#s09 .h4 {
+    color: var(--ecg-primary);
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+/* 標題下方裝飾線 */
+
+#s09 .h4::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background-color: var(--ecg-accent-blue);
+    margin: 15px auto;
+    border-radius: 3px;
+}
+
+/* 表單說明文字 */
+
+#s09 p {
+    color: var(--ecg-text);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* 表單標籤 */
+
+#s09 .form-label {
+    color: var(--ecg-navigation);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* 輸入框及下拉選單 */
+
+#s09 .form-control,
+#s09 .form-select {
+    background-color: var(--ecg-surface);
+    color: var(--ecg-text);
+    border: 1px solid #CCD8E3;
+    border-radius: 6px;
+    padding: 12px 15px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+/* Placeholder */
+
+#s09 .form-control::placeholder {
+    color: #8A99A8;
+}
+
+/* 滑鼠移入 */
+
+#s09 .form-control:hover,
+#s09 .form-select:hover {
+    border-color: var(--ecg-accent-blue);
+}
+
+/* 輸入框選取效果 */
+
+#s09 .form-control:focus,
+#s09 .form-select:focus {
+    border-color: var(--ecg-primary);
+    box-shadow: 0 0 0 3px rgba(32, 93, 150, 0.12);
+}
+
+/* 問題描述 */
+
+#s09 textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* 送出按鈕 */
+
+#s09 .btn {
+    background-color: var(--ecg-primary);
+    color: var(--ecg-surface);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* 按鈕 Hover */
+
+#s09 .btn:hover {
+    background-color: var(--ecg-navigation);
+    color: var(--ecg-surface);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   RWD 平板版
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    #s09 {
+        padding: 45px 0;
+    }
+
+    #s09 .col-md-6:last-child {
+        padding: 20px;
+    }
+
+    #s09 .h4 {
+        font-size: 28px;
+    }
+
+}
+
+/* ========================================
+   RWD 手機版
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    #s09 {
+        padding: 35px 0;
+    }
+
+    #s09 iframe {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    #s09 .col-md-6:last-child {
+        margin-top: 25px;
+        padding: 25px;
+    }
+
+    #s09 .h4 {
+        font-size: 26px;
+    }
+
+    #s09 .btn {
+        width: 100%;
+    }
+
+}
+
+/* ========================================
+   S10 VetECG Learn - 人才招募
+   ======================================== */
+
+#s10 {
+    background-color: var(--ecg-background);
+    color: var(--ecg-text);
+    overflow: hidden;
+    padding-top: 70px;
+}
+
+
+/* ========================================
+   區塊標題
+   ======================================== */
+
+#s10 .ecg-career-header {
+    padding-bottom: 45px;
+}
+
+#s10 .ecg-career-subtitle {
+    color: var(--ecg-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+#s10 .ecg-career-title {
+    color: var(--ecg-navigation);
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+#s10 .ecg-career-title span {
+    color: var(--ecg-primary);
+}
+
+#s10 .ecg-career-title::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background-color: var(--ecg-accent-blue);
+    margin: 20px auto;
+}
+
+#s10 .ecg-career-intro {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   徵才背景圖片
+   ======================================== */
+
+#s10 .ecg-career-item {
+    min-height: 460px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#s10 .ecg-career-item > .row {
+    height: 100%;
+}
+
+
+/* ========================================
+   網頁工程師配色
+   ======================================== */
+
+#s10 .ecg-career-tech {
+    --career-accent: var(--ecg-accent-blue);
+    --career-background: rgba(41, 75, 108, 0.96);
+}
+
+
+/* ========================================
+   獸醫師配色
+   ======================================== */
+
+#s10 .ecg-career-medical {
+    --career-accent: var(--ecg-accent-green);
+    --career-background: rgba(40, 86, 79, 0.96);
+}
+
+
+/* ========================================
+   徵才文字區塊
+   ======================================== */
+
+#s10 .ecg-career-content {
+    background-color: var(--career-background);
+    color: var(--ecg-surface);
+    padding: 35px 30px;
+    min-height: 460px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-left: 4px solid var(--career-accent);
+}
+
+#s10 .ecg-career-badge {
+    background-color: var(--career-accent);
+    color: var(--ecg-text);
+
+    align-self: flex-start;
+
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+#s10 .ecg-career-en {
+    color: var(--career-accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+#s10 .ecg-career-content .h3 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+#s10 .ecg-career-content p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   徵才條件
+   ======================================== */
+
+#s10 .ecg-career-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 18px;
+    margin-bottom: 25px;
+}
+
+#s10 .ecg-career-list li {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+#s10 .ecg-career-list i {
+    color: var(--career-accent);
+}
+
+
+/* ========================================
+   加入我們按鈕
+   ======================================== */
+
+#s10 .ecg-career-btn {
+    align-self: flex-start;
+    color: var(--career-accent);
+    border: 1px solid var(--career-accent);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    padding: 10px 25px;
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+#s10 .ecg-career-btn:hover {
+    background-color: var(--career-accent);
+    color: var(--ecg-text);
+    transform: translateY(-3px);
+}
+
+#s10 .ecg-career-btn i {
+    transition: transform 0.3s ease;
+}
+
+#s10 .ecg-career-btn:hover i {
+    transform: translateX(4px);
+}
+
+
+/* ========================================
+   平板版 RWD
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    #s10 {
+        padding-top: 50px;
+    }
+
+    #s10 .ecg-career-content {
+        padding: 30px 20px;
+    }
+
+    #s10 .ecg-career-content .h3 {
+        font-size: 24px;
+    }
+
+    #s10 .ecg-career-content p {
+        font-size: 14px;
+    }
+
+    #s10 .ecg-career-list li {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ========================================
+   手機版 RWD
+   ======================================== */
+
+@media (max-width: 767px) {
+
+    #s10 {
+        padding-top: 35px;
+    }
+
+    #s10 .ecg-career-header {
+        padding-bottom: 30px;
+    }
+
+    #s10 .ecg-career-title {
+        font-size: 28px;
+    }
+
+    #s10 .ecg-career-title span {
+        display: block;
+    }
+
+    #s10 .ecg-career-intro {
+        font-size: 14px;
+    }
+
+    #s10 .ecg-career-item {
+        min-height: auto;
+    }
+
+    #s10 .ecg-career-content {
+        min-height: auto;
+        padding: 35px 25px;
+        border-left: none;
+        border-top: 4px solid var(--career-accent);
+    }
+
+    #s10 .ecg-career-content .h3 {
+        font-size: 26px;
+    }
+
+    #s10 .ecg-career-list li {
+        font-size: 14px;
+    }
+
+    #s10 .ecg-career-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* 減少動畫模式 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #s10 .ecg-career-btn,
+    #s10 .ecg-career-btn i {
+        transition: none;
+    }
+
+    #s10 .ecg-career-btn:hover,
+    #s10 .ecg-career-btn:hover i {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   VetECG Learn - S11 參考網站
+   ======================================== */
+
+#s11 {
+    background-color: var(--ecg-navigation);
+    padding: 20px 0;
+}
+
+#s11 .nav-link {
+    color: var(--ecg-hero);
+}
+
+#s11 .nav-link:hover {
+    color: var(--ecg-accent-green);
+}
+
+#s11 .nav-link.active {
+    color: var(--ecg-hero);
+}
+
+#s11 .nav-link.disabled {
+    color: var(--ecg-surface);
+}
+
+#s11 .nav-link i {
+    color: var(--ecg-accent-green);
+}

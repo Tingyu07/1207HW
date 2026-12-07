@@ -1,0 +1,2087 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA練習-寵物心電圖衛教網站</title>
+
+    <link rel="stylesheet" href="my go style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="webfonts/fontawesome-free-7.3.1-web/css/all.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <!-- S01 社群連結 -->
+    <section id="s01" class="bg-secondary py-2">
+        <div class="container">
+            <div class="text-end">
+                <i class="fa-brands fa-square-facebook text-primary fa-2x"></i>
+                <i class="fa-brands fa-x-twitter fa-2x"></i>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- S02 選單 Navbar -->
+    <nav class="navbar navbar-expand-lg bg-light">
+        <div class="container-fluid">
+
+            <a class="navbar-brand wow animate__fadeInLeft"
+    href="#home"
+    data-wow-duration="2s"
+    data-wow-delay="1s"
+    data-wow-iteration="1">
+
+    <i class="fa-solid fa-paw"></i>
+    初識犬貓心電圖
+
+</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">
+                            首頁
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#intro">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            認識心電圖
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#articles">
+                            <i class="fa-solid fa-newspaper"></i>
+                            衛教文章
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">
+                            <i class="fa-regular fa-circle-question"></i>
+                            常見問題
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            <i class="fa-solid fa-user-tie"></i>
+                            關於我們
+                        </a>
+                    </li>
+
+                </ul>
+
+                
+<!-- 登入與註冊會員 -->
+<div class="d-flex gap-2">
+
+    <!-- 登入會員 -->
+    <button type="button" class="btn btn-outline-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#loginModal">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        登入會員
+    </button>
+
+    <!-- 註冊會員 -->
+    <button type="button" class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#exampleModal">
+        <i class="fa-solid fa-user-plus"></i>
+        註冊會員
+    </button>
+
+</div>
+
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- 註冊內容 Modal -->
+    <div class="modal fade" id="exampleModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+        data-bs-backdrop="static">
+
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                        填寫註冊資料
+                    </h1>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-12 col-md-6">
+
+                            <div class="mb-3">
+                                <label for="username" class="form-label">
+                                    姓名
+                                </label>
+
+                                <input type="text"
+                                    class="form-control form-control-lg"
+                                    id="username"
+                                    placeholder="姓名字數1~6字。">
+
+                                <div class="valid-feedback">
+                                    姓名符合規定
+                                </div>
+
+                                <div class="invalid-feedback">
+                                    姓名不符合規定
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    密碼
+                                </label>
+
+                                <input type="password"
+                                    class="form-control form-control-lg"
+                                    id="password"
+                                    placeholder="請填入密碼，字數2~8個。">
+
+                                <div class="valid-feedback">
+                                    密碼長度符合規定
+                                </div>
+
+                                <div class="invalid-feedback">
+                                    密碼長度不符合規定
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">
+                                    再次確認密碼
+                                </label>
+
+                                <input type="password"
+                                    class="form-control form-control-lg"
+                                    id="confirmPassword"
+                                    placeholder="請再次輸入密碼。">
+
+                                <div class="valid-feedback">
+                                    密碼符合規定
+                                </div>
+
+                                <div class="invalid-feedback">
+                                    密碼不符合規定
+                                </div>
+                            </div>
+
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    Email
+                                </label>
+
+                                <input type="email"
+                                    class="form-control"
+                                    id="email"
+                                    placeholder="請填入 Email。">
+
+                                <div class="valid-feedback">
+                                    Email符合規定
+                                </div>
+
+                                <div class="invalid-feedback">
+                                    Email不符合規定
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- 會員須知 -->
+                        <div class="col-12 col-md-6">
+
+                            <div class="bg-light p-4 rounded">
+
+                                <h5>
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                    會員須知
+                                </h5>
+
+                                <p>
+                                    歡迎加入初識犬貓心電圖！
+                                </p>
+
+                                <ol>
+                                    <li>
+                                        本網站提供犬貓心電圖衛教與學習資訊。
+                                    </li>
+
+                                    <li>
+                                        衛教內容僅供參考，不取代獸醫師診斷。
+                                    </li>
+
+                                    <li>
+                                        請妥善保管會員帳號及密碼。
+                                    </li>
+
+                                    <li>
+                                        請勿上傳未經授權或涉及他人隱私的資料。
+                                    </li>
+                                </ol>
+
+
+                                <!-- 會員須知同意開關 -->
+<div class="form-check form-switch mt-3">
+
+    <input class="form-check-input"
+        type="checkbox"
+        name="agreeTerms"
+        id="agreeTerms">
+
+    <label class="form-check-label"
+        for="agreeTerms"
+        id="agreeTermsLabel">
+        尚未同意會員須知
+    </label>
+
+</div>
+
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Modal 底部按鈕 -->
+                <div class="modal-footer d-flex">
+                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">已有帳號，登入去</a>
+                    <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        取消
+                    </button>
+
+                    <button type="button"
+    class="btn btn-primary"
+    id="registerBtn"
+    disabled>
+    存檔送出
+</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    
+<!-- 登入會員 Modal -->
+<div class="modal fade" id="loginModal"
+    tabindex="-1"
+    aria-labelledby="loginModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- 標題 -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    會員登入
+                </h5>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+                </button>
+            </div>
+
+            <!-- 登入內容 -->
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label">
+                        Email
+                    </label>
+                    <input type="email"
+                        class="form-control form-control-lg"
+                        id="loginEmail"
+                        placeholder="請輸入 Email">
+                </div>
+
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label">
+                        密碼
+                    </label>
+
+                    <input type="password"
+                        class="form-control form-control-lg"
+                        id="loginPassword"
+                        placeholder="請輸入密碼">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+
+                <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">尚未註冊?立即註冊</a>
+
+
+                <button type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+                    取消
+                </button>
+                <button type="button"
+                    class="btn btn-primary">
+                    登入
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================
+     S03 VetECG Learn - Carousel 橫幅廣告-AI
+     ======================================== -->
+<section id="s03" class="ecg-banner">
+
+    <div id="carouselExampleCaptions"
+        class="carousel slide"
+        data-bs-ride="false">
+
+        <!-- 底部幻燈片切換指示器 -->
+        <div class="carousel-indicators">
+
+            <button type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1">
+            </button>
+
+            <button type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="1"
+                aria-label="Slide 2">
+            </button>
+
+            <button type="button"
+                data-bs-target="#carouselExampleCaptions"
+                data-bs-slide-to="2"
+                aria-label="Slide 3">
+            </button>
+
+        </div>
+
+        <div class="carousel-inner">
+
+            <!-- ========================================
+                 Slide 01 心電圖基礎入門
+                 ======================================== -->
+            <div class="carousel-item bg-img ecg-banner-blue active"
+    style="background-image: url(img/ecg1.avif); height: 88vh;">
+
+                <div class="carousel-caption ecg-banner-caption">
+
+                    <!-- 宣傳特色標籤 -->
+                    <div class="ecg-banner-label">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        犬貓心電圖・基礎入門
+                    </div>
+
+                    <!-- 英文輔助標題 -->
+                    <div class="ecg-banner-subtitle">
+                        UNDERSTANDING VETERINARY ECG
+                    </div>
+
+                    <!-- 主標題 -->
+                    <h2 class="ecg-banner-title">
+    從<span class="wow animate__heartBeat"
+        data-wow-duration="2s"
+        data-wow-delay="0s"
+        data-wow-iteration="3"
+        style="display: inline-block;">每一次心跳</span><br>
+    <span>讀懂犬貓心臟</span>
+</h2>
+
+                    <!-- 招生宣傳文案 -->
+                    <p class="ecg-banner-description">
+                        心電圖不只是複雜的線條，更是認識犬貓心臟健康的重要工具。
+                        從基礎電生理、心臟傳導系統到心電圖波形，
+                        透過循序漸進的衛教內容，建立正確的心電圖知識。
+                        無論你是寵物飼主、動物醫療相關科系學生，
+                        或對心臟醫學有興趣的學習者，都能從這裡開始探索。
+                    </p>
+
+                    <!-- CTA 行動按鈕 -->
+                    <div class="ecg-banner-actions">
+
+                        <a href="#intro" class="ecg-banner-btn">
+                            <i class="fa-solid fa-book-open"></i>
+                            探索心電圖知識
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- 底部特色資訊 -->
+                    <div class="ecg-banner-features">
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            零基礎入門
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            圖文衛教
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            自主學習
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 Slide 02 專業衛教知識
+                 ======================================== -->
+            <div class="carousel-item bg-img ecg-banner-green"
+                style="background-image: url(img/Tachycardia.webp); height: 88vh;">
+
+                <div class="carousel-caption ecg-banner-caption">
+
+                    <!-- 宣傳特色標籤 -->
+                    <div class="ecg-banner-label">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        專業醫療・衛教知識
+                    </div>
+
+                    <!-- 英文輔助標題 -->
+                    <div class="ecg-banner-subtitle">
+                        KNOWLEDGE FOR BETTER CARE
+                    </div>
+
+                    <!-- 主標題 -->
+                    <h2 class="ecg-banner-title wow animate__jackInTheBox"
+    href="#home"
+    data-wow-duration="2s"
+    data-wow-delay="0"
+    data-wow-iteration="1">
+                        讓專業知識<br>
+                        <span>成為守護的力量</span>
+                    </h2>
+
+                    <!-- 招生宣傳文案 -->
+                    <p class="ecg-banner-description">
+                        認識犬貓心臟健康，從理解每一個心電圖波形開始。
+                        透過系統化的衛教文章，探索正常心律、常見心律異常
+                        與心電圖檢查的基本原理，逐步建立完整的學習觀念。
+                        讓原本艱深的醫療知識變得更容易理解，
+                        幫助你在照護毛孩及與獸醫師溝通時，擁有更充分的知識基礎。
+                    </p>
+
+                    <!-- CTA 行動按鈕 -->
+                    <div class="ecg-banner-actions">
+
+                        <a href="#articles" class="ecg-banner-btn">
+                            <i class="fa-solid fa-book-medical"></i>
+                            探索衛教文章
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- 底部特色資訊 -->
+                    <div class="ecg-banner-features">
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            心臟健康
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            波形認識
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            醫療衛教
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 Slide 03 會員學習招募
+                 ======================================== -->
+            <div class="carousel-item bg-img ecg-banner-warm"
+                style="background-image: url(img/heart.avif); height: 88vh;">
+
+                <div class="carousel-caption ecg-banner-caption">
+
+                    <!-- 宣傳特色標籤 -->
+                    <div class="ecg-banner-label">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        VetECG Learn・學習計畫
+                    </div>
+
+                    <!-- 英文輔助標題 -->
+                    <div class="ecg-banner-subtitle">
+                        START YOUR LEARNING JOURNEY
+                    </div>
+
+                    <!-- 主標題 -->
+                    <h2 class="ecg-banner-title wow animate__fadeInLeft"
+    href="#home"
+    data-wow-duration="2s"
+    data-wow-delay="0"
+    data-wow-iteration="1">
+                        開啟你的<br>
+                        <span>心電圖學習旅程</span>
+                    </h2>
+
+                    <!-- 招生宣傳文案 -->
+                    <p class="ecg-banner-description">
+                        每一份對生命的關心，都值得從知識開始。
+                        VetECG Learn 專為犬貓心電圖初學者打造，
+                        結合基礎教材、衛教知識與互動學習的設計理念，
+                        讓你依照自己的步調逐步累積心電圖相關知識。
+                        歡迎加入我們的學習行列，一起探索動物心臟醫學，
+                        讓學習成為守護犬貓健康的起點。
+                    </p>
+
+                    <!-- CTA 行動按鈕 -->
+                    <div class="ecg-banner-actions">
+
+                        <!-- 沿用原本的註冊會員 Modal -->
+                        <button type="button"
+                            class="ecg-banner-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#exampleModal">
+
+                            <i class="fa-solid fa-user-plus"></i>
+                            立即加入會員
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                        <!-- 沿用原本的登入會員 Modal -->
+                        <button type="button"
+                            class="ecg-banner-btn-outline"
+                            data-bs-toggle="modal"
+                            data-bs-target="#loginModal">
+
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            會員登入
+
+                        </button>
+
+                    </div>
+
+                    <!-- 底部特色資訊 -->
+                    <div class="ecg-banner-features">
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            基礎教材
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            互動學習
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            循序漸進
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 上一張幻燈片 -->
+        <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"
+                aria-hidden="true">
+            </span>
+
+            <span class="visually-hidden">上一張</span>
+
+        </button>
+
+
+        <!-- 下一張幻燈片 -->
+        <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"
+                aria-hidden="true">
+            </span>
+
+            <span class="visually-hidden">下一張</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ========================================
+     S04 VetECG Learn - 品牌理念與醫療資源-AI
+     ======================================== -->
+<section id="s04" class="ecg-resources">
+
+    <div class="container">
+
+        <!-- ========================================
+             上方區塊：品牌圖片與品牌介紹
+             ======================================== -->
+        <div class="row g-4 g-lg-5 align-items-stretch">
+
+            <!-- 左側品牌背景圖片 -->
+            <div class="col-12 col-md-4">
+
+                <div class="ecg-resource-image bg-img"
+                    style="background-image: url(img/1.png);">
+
+                    <!-- 網站成立年份 -->
+                    <div class="ecg-resource-year">
+
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        EST. 2026
+
+                    </div>
+
+                    <!-- 圖片下方品牌標語 -->
+                    <div class="ecg-resource-image-content">
+
+                        <div class="ecg-resource-brand">
+                            VetECG Learn
+                        </div>
+
+                        <h3>
+                            讓醫療資訊<br>
+                            <span>更容易被找到</span>
+                        </h3>
+
+                        <p>
+                            KNOWLEDGE · CARE · ACCESS
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 右側品牌介紹
+                 ======================================== -->
+            <div class="col-12 col-md-8">
+
+                <div class="ecg-resource-content">
+
+                    <!-- 英文輔助標題 -->
+                    <div class="ecg-resource-subtitle">
+                        OUR STORY &amp; MISSION
+                    </div>
+
+                    <!-- 品牌主標題 -->
+                    <h2 class="ecg-resource-title">
+
+                        全台犬貓<span>心臟醫療</span><br>
+                        資源統計與分布
+
+                    </h2>
+
+
+                    <!-- 品牌介紹 01：成立初衷 -->
+                    <div class="ecg-resource-story">
+
+                        <div class="ecg-resource-story-icon">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+
+                        <div class="ecg-resource-story-text">
+
+                            <h3>2026｜網站成立的初衷</h3>
+
+                            <p>
+                                VetECG Learn 於 2026 年開始規劃，
+                                源於犬貓心臟醫療資訊蒐集不易，
+                                相關資訊分散於不同醫療院所及網路平台。
+                                當毛孩突然出現健康問題時，
+                                飼主往往難以在短時間內掌握所在地區的心臟醫療資源，
+                                因此希望透過網站建立更容易查閱的資訊平台。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 品牌介紹 02：資訊整合 -->
+                    <div class="ecg-resource-story">
+
+                        <div class="ecg-resource-story-icon">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+
+                        <div class="ecg-resource-story-text">
+
+                            <h3>資訊整合｜縮短尋找資源的時間</h3>
+
+                            <p>
+                                透過蒐集與整理各地提供犬貓心臟相關診療服務的動物醫院資訊，
+                                依照北部、中部、南部及東部進行區域分類，
+                                並逐步彙整心電圖為主、心臟超音波為輔等相關檢查資訊，
+                                讓飼主能夠更有方向地了解所在地區的醫療資源。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 品牌介紹 03：衛教與就醫準備 -->
+                    <div class="ecg-resource-story">
+
+                        <div class="ecg-resource-story-icon">
+                            <i class="fa-solid fa-book-medical"></i>
+                        </div>
+
+                        <div class="ecg-resource-story-text">
+
+                            <h3>就醫準備｜建立正確的衛教觀念</h3>
+
+                            <p>
+                                除了醫療院所資訊，本網站亦希望透過犬貓心電圖、
+                                心臟健康及相關檢查的基礎衛教內容，
+                                協助飼主在就診前建立基本認識，
+                                了解不同檢查的目的，
+                                並在與獸醫師討論病況及後續照護時，
+                                能夠進行更充分的溝通。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 品牌介紹 04：資訊中立 -->
+                    <div class="ecg-resource-story">
+
+                        <div class="ecg-resource-story-icon">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+
+                        <div class="ecg-resource-story-text">
+
+                            <h3>資訊中立｜尊重個別醫療判斷</h3>
+
+                            <p>
+                                本網站所收錄的醫療院所及相關服務資訊，
+                                僅作為公開紀錄與查詢參考，
+                                不代表推薦、認證或對任何醫療院所的醫療品質背書。
+                                實際就醫選擇仍應依據個人經驗、動物的健康狀況，
+                                以及與獸醫師充分溝通後的專業評估為主。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             下方區塊：各區域醫療資源統計
+             ======================================== -->
+        <div class="ecg-resource-statistics">
+
+            <!-- 統計區塊標題 -->
+            <div class="ecg-resource-stat-header">
+
+                <div>
+
+                    <div class="ecg-resource-subtitle">
+                        REGIONAL OVERVIEW
+                    </div>
+
+                    <h3 class="ecg-resource-stat-title">
+                        各區域心臟醫療資源
+                    </h3>
+
+                    <p class="ecg-resource-stat-description">
+                        依地理區域整理犬貓心臟相關醫療院所資訊，
+                        提供飼主就醫前的查詢參考。
+                    </p>
+
+                </div>
+
+                <!-- 資料狀態標籤 -->
+                <div class="ecg-resource-data-label">
+
+                    <i class="fa-solid fa-database"></i>
+                    2026 · 示意資料
+
+                </div>
+
+            </div>
+
+
+            <!-- 四組區域統計數據 -->
+            <div class="row g-3 g-lg-4">
+
+                <!-- ========================================
+                     北部地區
+                     ======================================== -->
+                <div class="col-6 col-md-3">
+
+                    <div class="ecg-stat-card ecg-stat-north">
+
+                        <div class="ecg-stat-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ecg-stat-en">
+                            NORTHERN TAIWAN
+                        </div>
+
+                        <h4 class="ecg-stat-name">
+                            北部地區
+                        </h4>
+
+                        <div class="ecg-stat-value">
+
+                            <!-- 預留 CounterUp 數字 Class -->
+                            <span class="ecg-stat-number counter01">
+                                50
+                            </span>
+
+                            <span class="ecg-stat-unit">
+                                間
+                            </span>
+
+                        </div>
+
+                        <div class="ecg-stat-description">
+                            心臟醫療資源收錄數
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================
+                     中部地區
+                     ======================================== -->
+                <div class="col-6 col-md-3">
+
+                    <div class="ecg-stat-card ecg-stat-central">
+
+                        <div class="ecg-stat-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ecg-stat-en">
+                            CENTRAL TAIWAN
+                        </div>
+
+                        <h4 class="ecg-stat-name">
+                            中部地區
+                        </h4>
+
+                        <div class="ecg-stat-value">
+
+                            <span class="ecg-stat-number counter02">
+                                50
+                            </span>
+
+                            <span class="ecg-stat-unit">
+                                間
+                            </span>
+
+                        </div>
+
+                        <div class="ecg-stat-description">
+                            心臟醫療資源收錄數
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================
+                     南部地區
+                     ======================================== -->
+                <div class="col-6 col-md-3">
+
+                    <div class="ecg-stat-card ecg-stat-south">
+
+                        <div class="ecg-stat-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ecg-stat-en">
+                            SOUTHERN TAIWAN
+                        </div>
+
+                        <h4 class="ecg-stat-name">
+                            南部地區
+                        </h4>
+
+                        <div class="ecg-stat-value">
+
+                            <span class="ecg-stat-number counter03">
+                                50
+                            </span>
+
+                            <span class="ecg-stat-unit">
+                                間
+                            </span>
+
+                        </div>
+
+                        <div class="ecg-stat-description">
+                            心臟醫療資源收錄數
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================
+                     東部地區
+                     ======================================== -->
+                <div class="col-6 col-md-3">
+
+                    <div class="ecg-stat-card ecg-stat-east">
+
+                        <div class="ecg-stat-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="ecg-stat-en">
+                            EASTERN TAIWAN
+                        </div>
+
+                        <h4 class="ecg-stat-name">
+                            東部地區
+                        </h4>
+
+                        <div class="ecg-stat-value">
+
+                            <span class="ecg-stat-number counter04">
+                                50
+                            </span>
+
+                            <span class="ecg-stat-unit">
+                                間
+                            </span>
+
+                        </div>
+
+                        <div class="ecg-stat-description">
+                            心臟醫療資源收錄數
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 資料來源與免責聲明
+                 ======================================== -->
+            <div class="ecg-resource-notice">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <div>
+
+                    <h4>資料說明與使用提醒</h4>
+
+                    <p>
+                        目前統計數字為網站開發階段的示意資料，
+                        並非實際醫療院所調查結果。
+                        未來正式收錄的資訊亦僅供查詢參考，
+                        不代表醫療推薦、專科資格認證或醫療品質評比。
+                        實際診療項目、門診時間及醫師資訊，
+                        請以各醫療院所公告及電話確認為準。
+                        如遇緊急狀況，請優先聯繫可提供即時診療的動物醫院。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================
+     S05 VetECG Learn - 核心理念與精神-AI
+     ======================================== -->
+<section id="s05" class="ecg-values">
+
+    <div class="container">
+
+        <!-- ========================================
+             區塊主標題
+             ======================================== -->
+        <div class="ecg-values-header text-center">
+
+            <!-- 英文輔助標題 -->
+            <div class="ecg-values-subtitle">
+                OUR CORE VALUES
+            </div>
+
+            <!-- 中文主標題 -->
+            <h2 class="ecg-values-title">
+                以知識為基礎，
+                <span>以生命為核心</span>
+            </h2>
+
+            <!-- 區塊介紹 -->
+            <p class="ecg-values-intro">
+                我們相信，正確的醫療知識是理解健康的重要起點。
+                透過科學、教育與生命關懷，
+                讓醫療知識更容易理解，讓每一份關心更有方向。
+            </p>
+
+        </div>
+
+
+        <!-- ========================================
+             三大核心理念
+             ======================================== -->
+        <div class="row g-4">
+
+            <!-- ========================================
+                 理念 01：科學為本
+                 ======================================== -->
+            <div class="col-12 col-md-4">
+
+                <div class="ecg-value-card ecg-value-science">
+
+                    <!-- 理念圖示 -->
+                    <div class="ecg-value-icon">
+
+                        <i class="fa-solid fa-microscope"></i>
+
+                    </div>
+
+                    <!-- 英文標題 -->
+                    <div class="ecg-value-en">
+                        SCIENCE
+                    </div>
+
+                    <!-- 中文理念標語 -->
+                    <h3 class="ecg-value-title">
+                        科學為本
+                    </h3>
+
+                    <!-- 裝飾線 -->
+                    <div class="ecg-value-line"></div>
+
+                    <!-- 理念介紹 -->
+                    <p class="ecg-value-description">
+                        以科學知識與醫療資訊為基礎，
+                        重視衛教內容的正確性與資訊來源。
+                        透過有系統的知識整理，
+                        協助學習者認識犬貓心臟生理、
+                        心電圖及相關醫療檢查，
+                        建立正確的健康觀念，
+                        並理解醫療知識的適用範圍與限制。
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 理念 02：知識共享
+                 ======================================== -->
+            <div class="col-12 col-md-4">
+
+                <div class="ecg-value-card ecg-value-education">
+
+                    <!-- 理念圖示 -->
+                    <div class="ecg-value-icon">
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                    </div>
+
+                    <!-- 英文標題 -->
+                    <div class="ecg-value-en">
+                        EDUCATION
+                    </div>
+
+                    <!-- 中文理念標語 -->
+                    <h3 class="ecg-value-title">
+                        知識共享
+                    </h3>
+
+                    <!-- 裝飾線 -->
+                    <div class="ecg-value-line"></div>
+
+                    <!-- 理念介紹 -->
+                    <p class="ecg-value-description">
+                        我們希望降低專業醫療知識的理解門檻，
+                        透過圖文衛教、基礎教材與自主學習，
+                        將複雜的心臟醫學概念轉化為容易理解的資訊。
+                        讓不同背景的學習者皆能依照自身需求探索知識，
+                        縮短專業醫療資訊與日常照護之間的距離。
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 理念 03：以生命為核心
+                 ======================================== -->
+            <div class="col-12 col-md-4">
+
+                <div class="ecg-value-card ecg-value-care">
+
+                    <!-- 理念圖示 -->
+                    <div class="ecg-value-icon">
+
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    </div>
+
+                    <!-- 英文標題 -->
+                    <div class="ecg-value-en">
+                        COMPASSION
+                    </div>
+
+                    <!-- 中文理念標語 -->
+                    <h3 class="ecg-value-title">
+                        以生命為核心
+                    </h3>
+
+                    <!-- 裝飾線 -->
+                    <div class="ecg-value-line"></div>
+
+                    <!-- 理念介紹 -->
+                    <p class="ecg-value-description">
+                        尊重每個生命的獨特性，
+                        理解不同動物皆有其個別的健康狀況與照護需求。
+                        我們期望透過衛教資訊，
+                        協助飼主建立更充分的就醫準備，
+                        重視與獸醫師之間的溝通及專業評估，
+                        讓知識成為理解生命與陪伴照護的基礎。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             底部品牌精神標語
+             ======================================== -->
+        <div class="ecg-values-footer text-center">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <p>
+                VetECG Learn · Knowledge for Better Care
+            </p>
+
+            <span>
+                讓知識成為理解健康與守護生命的起點。
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================
+     S06 經營理念
+     ======================================== -->
+
+<section id="s06" class="position-relative">
+
+    <!-- 左側背景圖片 -->
+    <div class="row g-0 d-none d-md-block">
+        <div class="col-md-5 position-absolute top-0 bottom-0 start-0 ecg-philosophy-image"
+            style="background-image: url(img/petcare.jpg);">
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="row justify-content-end">
+
+            <!-- 右側文字內容 -->
+            <div class="col-md-7 ecg-philosophy-content">
+
+                <!-- 英文輔助標題 -->
+                <div class="ecg-philosophy-subtitle">
+                    OUR PHILOSOPHY
+                </div>
+
+                <!-- 中文主標題 -->
+                <h2 class="ecg-philosophy-title">
+                    關懷與<span>創新</span>
+                </h2>
+
+                <!-- 精神標語 -->
+                <div class="ecg-philosophy-slogan">
+                    讓專業知識走進日常，讓健康照護更有方向。
+                </div>
+
+                <!-- 經營理念主要內文 -->
+                <p class="ecg-philosophy-description">
+                    我們相信，醫療衛教不只是專業知識的傳遞，
+                    更是建立理解、促進溝通與提升健康意識的重要過程。
+                    面對犬貓心臟健康相關資訊，
+                    飼主往往需要花費許多時間理解專業名詞、
+                    檢查方式與不同的醫療資源。
+                    因此，VetECG Learn 希望透過有系統的知識整理、
+                    圖文衛教與數位學習工具，
+                    讓複雜的醫療資訊變得更加清楚且容易理解。
+                </p>
+
+                <p class="ecg-philosophy-description">
+                    在網站的經營與發展過程中，
+                    我們重視資訊的正確性、使用者的學習體驗，
+                    以及不同背景學習者的需求。
+                    未來也將持續探索數位科技與醫療教育結合的可能性，
+                    逐步完善學習內容及資訊服務，
+                    協助飼主建立健康照護觀念，
+                    並以更充分的準備與獸醫師進行溝通。
+                    讓知識成為連結專業醫療與日常照護的橋梁，
+                    而非取代專業醫療判斷的工具。
+                </p>
+
+                <!-- 查看更多按鈕 -->
+                <button type="button"
+                    class="btn ecg-philosophy-btn">
+
+                    查看更多
+
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+
+                </button>
+
+
+                <!-- 下方兩項經營精神 -->
+                <div class="row g-4 ecg-philosophy-details">
+
+                    <!-- 精神理念 01 -->
+                    <div class="col-md-6">
+
+                        <div class="ecg-philosophy-item ecg-philosophy-care">
+
+                            <div class="ecg-philosophy-icon">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+
+                            <div class="ecg-philosophy-item-en">
+                                CARE & UNDERSTANDING
+                            </div>
+
+                            <h3 class="ecg-philosophy-item-title">
+                                從關懷出發
+                            </h3>
+
+                            <p>
+                                以飼主與動物的需求為出發點，
+                                理解面對健康問題時可能產生的疑惑與不安。
+                                透過友善、清楚且容易取得的衛教資訊，
+                                協助飼主認識犬貓心臟健康，
+                                建立正確的照護觀念，
+                                並促進與獸醫師之間的理解及溝通。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 精神理念 02 -->
+                    <div class="col-md-6">
+
+                        <div class="ecg-philosophy-item ecg-philosophy-innovation">
+
+                            <div class="ecg-philosophy-icon">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+
+                            <div class="ecg-philosophy-item-en">
+                                DIGITAL & INNOVATION
+                            </div>
+
+                            <h3 class="ecg-philosophy-item-title">
+                                以創新前行
+                            </h3>
+
+                            <p>
+                                結合數位科技、視覺化資訊與互動式學習，
+                                探索更多醫療知識傳遞的可能性。
+                                透過持續改善網站功能與學習體驗，
+                                讓使用者能依照自身需求探索知識，
+                                建立更具彈性、便利且容易理解的
+                                犬貓心臟健康學習環境。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!--S07 團隊介紹-->
+
+<section id="s07">
+    <div class="display-3 fw-900 text-center my-3"
+        style="color: var(--ecg-primary);">團隊介紹</div>
+
+    <div class="container">
+        <div class="row">
+
+            <!-- 專案設計師 -->
+            <div class="col-md-6 mt-3 d-flex">
+
+                <div class="bg-img flex-shrink-0"
+                    style="background-image: url(img/people.jpg);height: 200px;width: 200px;border-radius: 10%;">
+                </div>
+
+                <div class="ms-4">
+                    <div class="h2 fw-900 text-center"
+                        style="color: var(--ecg-navigation);">專案設計師</div>
+
+                    <ul class="list-unstyled" style="color: var(--ecg-text);">
+                        <li class="mb-2">
+                            <i class="fa-solid fa-check me-2"></i>曾任獸醫助理
+                        </li>
+                        <li class="mb-2">
+                            <i class="fa-solid fa-check me-2"></i>國際寵物心電圖服務團隊成員
+                        </li>
+                        <li class="mb-2">
+                            <i class="fa-solid fa-check me-2"></i>犬貓心電圖相關實務經驗
+                        </li>
+                        <li class="mb-2">
+                            <i class="fa-solid fa-check me-2"></i>醫療衛教與數位學習網站設計
+                        </li>
+                    </ul>
+
+                    <p style="color: var(--ecg-text);">
+                        期望結合動物醫療知識與數位科技，
+                        讓專業醫療資訊更容易被理解與取得。
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- 品牌吉祥物 -->
+            <div class="col-md-6 mt-3 d-flex">
+
+                <div class="bg-img flex-shrink-0"
+                    style="background-image: url(img/sumi.jpg);height: 200px;width: 200px;border-radius: 10%;">
+                </div>
+
+                <div class="ms-4">
+                    <div class="h2 fw-900 text-center"
+                        style="color: var(--ecg-navigation);">品牌吉祥物・貓貓</div>
+
+                    <ul class="list-unstyled" style="color: var(--ecg-text);">
+                        <li class="mb-2">
+                            <i class="fa-solid fa-paw me-2"></i>品種：豹貓
+                        </li>
+                        <li class="mb-2">
+                            <i class="fa-solid fa-paw me-2"></i>年齡：8歲
+                        </li>
+                        <li class="mb-2">
+                            <i class="fa-solid fa-paw me-2"></i>個性：活潑、好奇又害羞
+                        </li>
+                        <li class="mb-2">
+                            <i class="fa-solid fa-paw me-2"></i>職務：品牌吉祥物
+                        </li>
+                    </ul>
+
+                    <p style="color: var(--ecg-text);">
+                        象徵網站對動物生命的關懷與尊重，
+                        陪伴我們一起探索犬貓心臟健康知識。
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!--S08 衛教文章介紹-->
+
+<section id="s08" class="position-relative"
+    style="background-color: var(--ecg-hero);">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7">
+
+                <dl class="row" style="color: var(--ecg-text);">
+
+                    <dt class="col-sm-3"
+                        style="color: var(--ecg-primary);">精選文章</dt>
+
+                    <dd class="col-sm-9">
+                        從心跳開始：認識犬貓心電圖
+                    </dd>
+
+                    <dt class="col-sm-3"
+                        style="color: var(--ecg-primary);">重點摘要</dt>
+
+                    <dd class="col-sm-9">
+                        <p>
+                            心電圖是一項記錄心臟電氣活動的檢查工具，
+                            能夠協助獸醫師了解犬貓的心率、心律及心臟電氣傳導情形。
+                            透過心電圖波形的變化，可以進一步評估是否存在心律異常。
+                        </p>
+
+                        <p>
+                            本篇文章將從心臟電生理的基本概念出發，
+                            帶領讀者認識常見的心電圖波形，
+                            了解心電圖檢查的用途及限制，
+                            建立犬貓心臟健康的基礎知識。
+                        </p>
+                    </dd>
+
+
+                    <dt class="col-sm-3 text-truncate"
+                        style="color: var(--ecg-primary);">適合對象</dt>
+
+                    <dd class="col-sm-9">
+                        犬貓飼主、動物醫療相關科系學生，
+                        以及對心電圖與心臟健康有興趣的初學者。
+                    </dd>
+
+                    <dt class="col-sm-3"
+                        style="color: var(--ecg-primary);">學習重點</dt>
+
+                    <dd class="col-sm-9">
+                        <dl class="row">
+
+                            <dt class="col-sm-4"
+                                style="color: var(--ecg-navigation);">
+                                基礎心電圖
+                            </dt>
+
+                            <dd class="col-sm-8">
+                                認識 P 波、QRS 波群及 T 波，
+                                了解各波形所代表的心臟電氣活動，
+                                並建立心電圖檢查的基本觀念。
+                            </dd>
+
+                        </dl>
+                    </dd>
+
+                </dl>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-end">
+        <div class="col-md-5 position-absolute top-0 bottom-0 bg-img d-none d-md-block"
+            style="background-image: url(img/ECG1.png);">
+        </div>
+    </div>
+
+</section>
+
+
+<!--S09 地圖和資料蒐集相關-->
+
+<section id="s09">
+    <div class="container">
+        <div class="row">
+
+            <!-- 醫療資源地圖 -->
+<div class="col-md-6">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29119.121725073175!2d120.6091776!3d24.175582699999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693e048d342aa9%3A0x2b6f18a6783fa3b!2z5Yue5YuV6YOo5Yue5YuV5Yqb55m85bGV572y5Lit5b2w5oqV5YiG572y77yI6Ie65Lit6IG36KiT5bGA77yJ!5e0!3m2!1szh-TW!2stw!4v1796024416108!5m2!1szh-TW!2stw"
+        width="100%"
+        height="450"
+        style="border: 0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+</div>
+
+            <!-- 問題回報 -->
+            <div class="col-md-6">
+
+                <div class="h4 fw-900 text-center my-3">
+                    問題回報
+                </div>
+
+                <p class="text-center">
+                    歡迎提供您的意見與建議，協助我們維護網站資訊的正確性，
+                    共同建立更完善的犬貓心臟健康衛教平台。
+                </p>
+
+                <div class="mb-3">
+                    <label for="s09-username" class="form-label">
+                        姓名
+                    </label>
+                    <input type="text"
+                        id="s09-username"
+                        class="form-control"
+                        placeholder="請輸入您的姓名">
+                </div>
+
+                <div class="mb-3">
+                    <label for="s09-email" class="form-label">
+                        E-mail
+                    </label>
+                    <input type="email"
+                        id="s09-email"
+                        class="form-control"
+                        placeholder="請輸入您的電子郵件">
+                </div>
+
+                <div class="mb-3">
+                    <label for="s09-category" class="form-label">
+                        問題類型
+                    </label>
+
+                    <select name="" id="s09-category"
+                        class="form-select form-select-lg">
+
+                        <option value="" class="text-center"
+                            selected disabled>
+                            ---請選擇問題類型---
+                        </option>
+
+                        <option value="錯別字更正">錯別字更正</option>
+                        <option value="衛教內容疑義">衛教內容疑義</option>
+                        <option value="網頁顯示異常">網頁顯示異常</option>
+                        <option value="醫院資料有誤">醫院資料有誤</option>
+                        <option value="醫療資源補充">醫療資源補充</option>
+                        <option value="其他建議">其他建議</option>
+
+                    </select>
+                </div>
+
+                        <!-- 醫院所在縣市 -->
+<div class="mb-3 d-none" id="s09-city-group">
+
+    <label for="s09-select-city" class="form-label">
+        醫院所在縣市
+    </label>
+
+    <select id="s09-select-city" class="form-select">
+        <option value="" class="text-center" selected disabled>
+            ---請選擇縣市---
+        </option>
+    </select>
+
+    <div class="form-text">
+        ※ 僅回報醫院資料有誤時，須選擇醫院所在縣市。
+    </div>
+
+</div>
+
+                <div class="mb-3">
+                    <label for="s09-report" class="form-label">
+                        問題描述
+                    </label>
+
+                    <textarea id="s09-report"
+                        class="form-control"
+                        rows="4"
+                        placeholder="請描述您遇到的問題或提供相關建議"></textarea>
+                </div>
+
+                <div class="text-center">
+                    <button type="button" class="btn">
+                        <i class="fa-solid fa-paper-plane me-2"></i>
+                        送出問題回報
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ========================================
+     S10 VetECG Learn - 人才招募
+     ======================================== -->
+
+<section id="s10">
+
+    <!-- 區塊標題 -->
+    <div class="container text-center ecg-career-header">
+
+        <div class="ecg-career-subtitle">
+            JOIN OUR TEAM
+        </div>
+
+        <h2 class="ecg-career-title">
+            與我們一起<span>創造更多可能</span>
+        </h2>
+
+        <p class="ecg-career-intro">
+            結合數位科技與專業醫療，
+            打造更完善的犬貓心臟健康衛教平台。
+        </p>
+
+    </div>
+
+    <div class="row g-0">
+
+        <!-- 網頁工程師 -->
+        <div class="col-md-6 ecg-career-item ecg-career-tech"
+            style="background-image: url(img/engineer.jpg);">
+
+            <div class="row g-0 justify-content-end">
+
+                <div class="col-md-8 ecg-career-content wow animate__lightSpeedInLeft"
+    data-wow-duration="1.5s"
+    data-wow-delay="0s"
+    data-wow-iteration="1">
+
+                    <small class="badge ecg-career-badge">
+                        <i class="fa-solid fa-code me-2"></i>
+                        數位科技人才
+                    </small>
+
+                    <div class="ecg-career-en">
+                        TECHNOLOGY &amp; DEVELOPMENT
+                    </div>
+
+                    <div class="h3 fw-900">
+                        網頁工程師數名
+                    </div>
+
+                    <p>
+                        讓專業知識透過數位科技，
+                        成為更容易取得的學習資源。
+                        與我們共同建立友善且實用的醫療衛教平台。
+                    </p>
+
+                    <ul class="list-unstyled ecg-career-list">
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            熟悉 HTML、CSS、JavaScript
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            協助網站功能開發與維護
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            具備 RWD 網頁設計經驗佳
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            對數位教育及醫療科技有興趣
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            工作待遇：依職務及經歷另議
+                        </li>
+
+                    </ul>
+
+                    <a href="#" class="btn ecg-career-btn">
+                        加入我們
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 獸醫師 -->
+        <div class="col-md-6 ecg-career-item ecg-career-medical"
+            style="background-image: url(img/doc3.jpg);">
+
+            <div class="row g-0 justify-content-start">
+
+                <div class="col-md-8 ecg-career-content wow animate__lightSpeedInRight"
+    data-wow-duration="1.5s"
+    data-wow-delay="0s"
+    data-wow-iteration="1">
+
+                    <small class="badge ecg-career-badge">
+                        <i class="fa-solid fa-stethoscope me-2"></i>
+                        專業醫療人才
+                    </small>
+
+                    <div class="ecg-career-en">
+                        VETERINARY &amp; EDUCATION
+                    </div>
+
+                    <div class="h3 fw-900">
+                        獸醫師數名
+                    </div>
+
+                    <p>
+                        以專業醫療知識為基礎，
+                        共同推動正確的犬貓健康衛教，
+                        讓飼主與學習者更容易理解心臟醫學知識。
+                    </p>
+
+                    <ul class="list-unstyled ecg-career-list">
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            具備合法獸醫師資格
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            協助醫療衛教內容撰寫與審閱
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            具犬貓臨床醫療相關經驗佳
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            對心臟醫學及衛教推廣有興趣
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check me-2"></i>
+                            工作待遇：依職務及經歷另議
+                        </li>
+
+                    </ul>
+
+                    <a href="#" class="btn ecg-career-btn">
+                        加入我們
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- S11 參考網站與延伸閱讀 -->
+<section id="s11">
+    <div class="container">
+        <ul class="nav">
+
+            <li class="nav-item">
+                <a class="nav-link disabled fw-900">
+                    <i class="fa-solid fa-book-open"></i>
+                    參考網站
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active"
+                    aria-current="page"
+                    href="https://www.merckvetmanual.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Merck 獸醫手冊
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link"
+                    href="https://www.acvim.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ACVIM 臨床指引
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link"
+                    href="https://wsava.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    WSAVA 獸醫資源
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link"
+                    href="https://pubmed.ncbi.nlm.nih.gov/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    PubMed 醫學文獻
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link disabled fw-900">
+                    © 2026 VetECG Learn
+                </a>
+            </li>
+
+        </ul>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="js/sweetalert2@11.js"></script>
+<script src="js/wow.min.js"></script>
+
+<script>
+
+   $(function () {
+
+     // WOW.js 動畫初始化
+    new WOW({
+        animateClass: 'animate__animated'
+    }).init();
+
+    // S02 - 會員須知同意開關
+
+$("#agreeTerms").change(function () {
+
+    if ($(this).is(":checked")) {
+
+        $("#agreeTermsLabel").text("已閱讀並同意會員須知");
+
+        $("#registerBtn").prop("disabled", false);
+
+    } else {
+
+        $("#agreeTermsLabel").text("尚未同意會員須知");
+
+        $("#registerBtn").prop("disabled", true);
+
+    }
+
+});
+
+    // S04 - CounterUp2 數字上升動畫
+
+const counterUp = window.counterUp.default
+
+const callback = entries => {
+    entries.forEach(entry => {
+        const el = entry.target
+
+        if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+            counterUp(el, {
+                duration: 5000,
+                delay: 16,
+            })
+
+            el.classList.add('is-visible')
+        }
+    })
+}
+
+const IO = new IntersectionObserver(callback, { threshold: 1 })
+
+// 北部地區
+const el01 = document.querySelector('.counter01')
+IO.observe(el01)
+
+// 中部地區
+const el02 = document.querySelector('.counter02')
+IO.observe(el02)
+
+// 南部地區
+const el03 = document.querySelector('.counter03')
+IO.observe(el03)
+
+// 東部地區
+const el04 = document.querySelector('.counter04')
+IO.observe(el04)
+
+    // S09 縣市選單
+    $.ajax({
+        type: "GET",
+        url: "js/CityCountyData.json",
+        dataType: "json",
+
+        success: function (data) {
+
+            console.log(data);
+
+            $("#s09-select-city").empty();
+
+            $("#s09-select-city").append(
+                `<option value="" selected disabled>
+                    ---請選擇縣市---
+                </option>`
+            );
+
+            data.forEach(function (item) {
+
+                if (item.CityName != "釣魚臺" &&
+                    item.CityName != "南海島") {
+
+                    let strHTML = `<option value="${item.CityName}">
+                        ${item.CityName}
+                    </option>`;
+
+                    $("#s09-select-city").append(strHTML);
+
+                }
+
+            });
+        },
+
+        error: function (xhr, status, error) {
+
+            console.log(xhr.status);
+            console.log(status);
+            console.log(error);
+
+            Swal.fire({
+                title: "連線錯誤",
+                text: "取得縣市資料錯誤!",
+                icon: "error"
+            });
+
+        }
+    });
+
+
+    // S09 問題類型判斷
+    $("#s09-category").change(function () {
+
+        if ($(this).val() == "醫院資料有誤") {
+
+            $("#s09-city-group").removeClass("d-none");
+            $("#s09-select-city").prop("required", true);
+
+        } else {
+
+            $("#s09-city-group").addClass("d-none");
+            $("#s09-select-city").prop("required", false);
+            $("#s09-select-city").val("");
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1196 @@
+/* =========================
+   ROOT
+========================= */
+
+:root {
+  --brand-primary: #7ccfc1;
+  --brand-secondary: #b9e8e2;
+  --brand-dark: #155e63;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Noto Sans TC",
+    "Microsoft JhengHei",
+    Arial,
+    sans-serif;
+
+  color: var(--brand-dark);
+  background: #f5fbfa;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.site-header {
+  width: 100%;
+  min-height: 76px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 7%;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border-bottom: 1px solid var(--brand-secondary);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+
+/* Logo */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 12px;
+
+  background: var(--brand-primary);
+
+  color: white;
+
+  font-size: 22px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.logo-text strong {
+  font-size: 17px;
+}
+
+.logo-text span {
+  color: #4f8588;
+  font-size: 11px;
+}
+
+
+/* Navigation */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-nav a {
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.site-nav a:hover {
+  color: #319a92;
+  transform: translateY(-2px);
+}
+
+.nav-button {
+  padding: 10px 20px;
+
+  border-radius: 999px;
+
+  background: var(--brand-dark);
+
+  color: white !important;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero-section {
+  min-height: 650px;
+
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 60px;
+
+  padding: 80px 8%;
+
+  background:
+    radial-gradient(
+      circle at 80% 30%,
+      #d9f5f0 0,
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #f5fbfa,
+      #e8f7f5
+    );
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-label,
+.section-label {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: #35988e;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  margin-bottom: 24px;
+
+  color: var(--brand-dark);
+
+  font-size: clamp(40px, 5vw, 68px);
+
+  line-height: 1.15;
+
+  letter-spacing: -2px;
+}
+
+.hero-content h1 strong {
+  display: block;
+
+  color: #60aca7;
+}
+
+.hero-description {
+  max-width: 600px;
+
+  color: #557476;
+
+  font-size: 17px;
+}
+
+
+/* Hero buttons */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 32px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 48px;
+
+  padding: 0 24px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.primary-button {
+  border: 2px solid var(--brand-primary);
+
+  background: white;
+
+  color: var(--brand-dark);
+
+  box-shadow: 0 10px 25px rgba(21, 94, 99, 0.2);
+}
+
+.secondary-button {
+  border: 2px solid var(--brand-primary);
+
+  background: white;
+
+  color: var(--brand-dark);
+  box-shadow: 0 10px 25px rgba(21, 94, 99, 0.2);
+}
+
+/* =========================
+   BUTTON HOVER
+========================= */
+
+.primary-button:hover {
+  background: var(--brand-dark);
+  color: white;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 14px 30px rgba(21, 94, 99, 0.25);
+}
+
+.secondary-button:hover {
+  background: var(--brand-dark);
+  color: white;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 14px 30px rgba(21, 94, 99, 0.25);
+}
+
+
+/* Hero statistics */
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+
+  margin-top: 55px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat strong {
+  color: var(--brand-dark);
+
+  font-size: 25px;
+}
+
+.hero-stat span {
+  color: #729092;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   ECG MONITOR
+========================= */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ecg-monitor {
+  width: min(100%, 570px);
+  padding: 18px;
+
+  border: 1px solid #c7e8e3;
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 25px 70px rgba(21, 94, 99, 0.14);
+}
+
+
+/* =========================
+   MONITOR HEADER
+========================= */
+
+.monitor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 4px 4px 15px;
+
+  color: #587d80;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.monitor-status {
+  color: #45ad91;
+}
+
+
+/* =========================
+   ECG SCREEN
+========================= */
+
+.ecg-screen {
+  width: 100%;
+  height: 260px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 15px;
+
+  background: #eefaf7;
+}
+
+
+/* =========================
+   ECG GRID
+========================= */
+
+.ecg-grid {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background-image:
+    linear-gradient(
+      rgba(124, 207, 193, 0.18) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(124, 207, 193, 0.18) 1px,
+      transparent 1px
+    );
+
+  background-size: 20px 20px;
+}
+
+
+/* =========================
+   ECG GIF
+========================= */
+
+.ecg-gif {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  z-index: 2;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+
+/* =========================
+   MONITOR DATA
+========================= */
+
+.monitor-data {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-top: 18px;
+}
+
+.monitor-data div {
+  min-width: 0;
+
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  background: #f1faf8;
+}
+
+.monitor-data span {
+  display: block;
+
+  color: #7a989a;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.monitor-data strong {
+  font-size: 18px;
+}
+
+.monitor-data small {
+  margin-left: 4px;
+
+  color: #779093;
+
+  font-size: 9px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .ecg-screen {
+    height: 220px;
+  }
+
+  .monitor-data {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+
+    margin-top: 15px;
+  }
+
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro-section {
+  padding: 110px 8%;
+
+  background: white;
+}
+
+.section-heading {
+  max-width: 720px;
+}
+
+.section-heading h2 {
+  margin-bottom: 18px;
+
+  font-size: clamp(30px, 4vw, 46px);
+
+  line-height: 1.25;
+
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: #678184;
+
+  font-size: 16px;
+}
+
+.intro-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  margin-top: 55px;
+}
+
+.intro-feature {
+  display: flex;
+  gap: 18px;
+
+  padding: 26px;
+
+  border: 1px solid #d7ece9;
+
+  border-radius: 18px;
+
+  background: #f7fcfb;
+}
+
+.feature-number {
+  color: #68bdb1;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.intro-feature h3 {
+  margin-bottom: 5px;
+
+  font-size: 18px;
+}
+
+.intro-feature p {
+  color: #718b8d;
+
+  font-size: 13px;
+}
+
+
+/* =========================
+   ARRHYTHMIA SECTION
+========================= */
+
+.arrhythmia-section {
+  padding: 110px 8%;
+
+  background: #edf9f7;
+}
+
+.section-heading-center {
+  max-width: 680px;
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+
+/* =========================
+   CORE GRID REQUIREMENT
+========================= */
+
+.arrhythmia-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 24px;
+
+  margin-top: 60px;
+}
+
+
+/* =========================
+   ARRHYTHMIA CARD
+========================= */
+
+.arrhythmia-card {
+  min-height: 390px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 30px;
+
+  border: 1px solid #d2ebe7;
+
+  border-radius: 22px;
+
+  background: white;
+
+  box-shadow:
+    0 12px 35px rgba(21, 94, 99, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.arrhythmia-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 20px 45px rgba(21, 94, 99, 0.13);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 22px;
+}
+
+.card-index {
+  color: #8eb0b1;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.card-type {
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.atrial {
+  background: #e4f5f2;
+  color: #35988e;
+}
+
+.ventricular {
+  background: #e5f0fa;
+  color: #477fa8;
+}
+
+.conduction {
+  background: #eef1fb;
+  color: #596da4;
+}
+
+.card-icon {
+  width: 100%;
+  height: 150px;
+
+  margin-bottom: 22px;
+
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  background: var(--brand-secondary);
+}
+
+.ecg-image-button {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  display: block;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  cursor: zoom-in;
+
+  overflow: hidden;
+}
+
+.ecg-image-button img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+.ecg-image-button:hover img {
+  transform: scale(1.08);
+}
+
+.card-icon img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 12px;
+}
+
+.arrhythmia-card h3 {
+  margin-bottom: 2px;
+
+  font-size: 29px;
+
+  line-height: 1.2;
+}
+
+.arrhythmia-card h4 {
+  margin-bottom: 16px;
+
+  color: #5e8789;
+
+  font-size: 14px;
+}
+
+.arrhythmia-card p {
+  color: #70898b;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: auto;
+  padding-top: 20px;
+
+  border-top: 1px solid #e5f0ee;
+}
+
+.card-info span {
+  color: #618b8d;
+
+  font-size: 15px;
+}
+
+.card-info strong {
+  color: var(--brand-dark);
+  font-size: 11px;
+}
+
+
+/* =========================
+   CLINICAL
+========================= */
+
+.clinical-section {
+  display: grid;
+
+  grid-template-columns: 1fr 0.8fr;
+
+  gap: 70px;
+
+  align-items: center;
+
+  padding: 110px 8%;
+
+  background: white;
+}
+
+.clinical-content h2 {
+  margin-bottom: 22px;
+
+  font-size: clamp(32px, 4vw, 50px);
+
+  line-height: 1.25;
+}
+
+.clinical-content h2 strong {
+  display: block;
+
+  color: #4d9d96;
+}
+
+.clinical-content > p {
+  max-width: 650px;
+
+  color: #6c8587;
+
+  font-size: 15px;
+}
+
+.clinical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  margin-top: 35px;
+}
+
+.clinical-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 16px 20px;
+
+  border-radius: 15px;
+
+  background: #f3faf8;
+}
+
+.clinical-item > span {
+  color: #72bcb2;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.clinical-item strong {
+  display: block;
+
+  font-size: 14px;
+}
+
+.clinical-item p {
+  color: #7c9495;
+
+  font-size: 12px;
+}
+
+
+/* Clinical panel */
+
+.clinical-panel {
+  padding: 28px;
+
+  border-radius: 24px;
+
+  background: var(--brand-dark);
+
+  color: white;
+
+  box-shadow:
+    0 25px 50px rgba(21, 94, 99, 0.18);
+}
+
+.clinical-panel-header {
+  display: flex;
+  justify-content: space-between;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.check-item {
+  display: grid;
+
+  grid-template-columns: 28px 1fr auto;
+
+  gap: 10px;
+
+  align-items: center;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.check-item:last-child {
+  border-bottom: none;
+}
+
+.check-item > span {
+  color: #91ddd1;
+}
+
+.check-item strong {
+  font-size: 13px;
+}
+
+.check-item small {
+  color: #9bc1c1;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.cta-section {
+  padding: 100px 8%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #c0e7e0,
+      #eefafa
+    );
+
+  text-align: center;
+}
+
+.cta-content {
+  max-width: 750px;
+
+  margin: auto;
+}
+
+.cta-content h2 {
+  margin-bottom: 20px;
+
+  font-size: clamp(32px, 4vw, 52px);
+
+  line-height: 1.25;
+}
+
+.cta-content p {
+  max-width: 570px;
+
+  margin: 0 auto 30px;
+
+  color: #648082;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+  display: grid;
+
+  grid-template-columns: 1fr 2fr auto;
+
+  gap: 30px;
+
+  align-items: center;
+
+  padding: 35px 8%;
+
+  background: #123f43;
+
+  color: white;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand strong {
+  font-size: 16px;
+}
+
+.footer-brand span {
+  color: #9fc3c2;
+
+  font-size: 10px;
+}
+
+.site-footer p {
+  color: #9fc3c2;
+
+  font-size: 11px;
+}
+
+.footer-copy {
+  color: #9fc3c2;
+
+  font-size: 10px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  /* Header */
+
+  .site-header {
+    min-height: auto;
+
+    padding: 15px 5%;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+  }
+
+  .site-nav {
+    width: 100%;
+
+    justify-content: center;
+
+    gap: 24px;
+  }
+
+  .site-nav a:not(.nav-button) {
+    display: none;
+  }
+
+
+  /* Hero */
+
+  .hero-section {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+
+    padding: 70px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .hero-stats {
+    justify-content: space-between;
+
+    gap: 15px;
+  }
+
+  .hero-stat strong {
+    font-size: 20px;
+  }
+
+  .ecg-screen {
+    height: 210px;
+  }
+
+
+  /* Intro */
+
+  .intro-section {
+    padding: 75px 6%;
+  }
+
+  .intro-features {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+  }
+
+
+  /* =========================
+     REQUIRED MOBILE GRID
+  ========================== */
+
+  .arrhythmia-section {
+    padding: 75px 6%;
+  }
+
+  .arrhythmia-grid {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+
+    margin-top: 40px;
+  }
+
+  .arrhythmia-card {
+    min-height: auto;
+  }
+
+
+  /* Clinical */
+
+  .clinical-section {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+
+    padding: 75px 6%;
+  }
+
+
+  /* CTA */
+
+  .cta-section {
+    padding: 75px 6%;
+  }
+
+
+  /* Footer */
+
+  .site-footer {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+
+    padding: 35px 6%;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .site-header {
+    align-items: flex-start;
+  }
+
+  .header-logo {
+    width: 100%;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+  }
+
+  .nav-button {
+    width: 100%;
+
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .hero-stats {
+    gap: 10px;
+  }
+
+  .hero-stat span {
+    font-size: 10px;
+  }
+
+  .monitor-data {
+    grid-template-columns: 1fr;
+  }
+
+  .ecg-monitor {
+    padding: 12px;
+  }
+
+  .ecg-screen {
+    height: 180px;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+  }
+
+}
